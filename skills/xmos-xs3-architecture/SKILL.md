@@ -187,6 +187,7 @@ Ports connect threads to physical pins. Key concepts:
   underlies precise, jitter-free capture of external signals.
 - A **port timer** can schedule exactly when the next output/input transition happens, in port-clock
   edges (`SETPT`), useful for precisely timed protocols.
+- When using `xsim` you may use `--warn-resources` to see when ports overflow.
 
 ## Memory model
 
