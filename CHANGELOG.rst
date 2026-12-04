@@ -1,6 +1,12 @@
 xskills change log
 ==================
 
+UNRELEASED
+----------
+
+  * ADDED:     Build-system guidance to try a clean rebuild when xcc reports an
+    internal error, or a symbol type mismatch at link, after a source change.
+
 1.0.2
 -----
 

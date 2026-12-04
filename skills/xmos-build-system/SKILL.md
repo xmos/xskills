@@ -1,6 +1,6 @@
 ---
 name: xmos-build-system
-description: Use when building or rebuilding XMOS software, selecting or identifying its build system (recommended XCommon CMake, legacy Make-based XCommon or Waf-based xwaf), setting up CMakeLists.txt or lib_build_info.cmake, configuring dependency versions, reading manifest.txt, or diagnosing target, stack/memory, build-driver or stale-cache errors. Includes direct xcc for small examples. Covers XTC Tools 15.3.1 XCommon CMake; follow repository documentation for legacy workflows.
+description: Use when building or rebuilding XMOS software, selecting or identifying its build system (recommended XCommon CMake, legacy Make-based XCommon or Waf-based xwaf), setting up CMakeLists.txt or lib_build_info.cmake, configuring dependency versions, reading manifest.txt, or diagnosing target, stack/memory, build-driver, stale-cache or xcc internal compiler errors. Includes direct xcc for small examples. Covers XTC Tools 15.3.1 XCommon CMake; follow repository documentation for legacy workflows.
 ---
 
 # XMOS build system
@@ -234,6 +234,32 @@ provided by a dependency, or a setting change that seems to have no effect.
    confirmed to be generated and disposable, then regenerate it if the project expects that path.
 4. If the clean build fails the same way, the problem is in the configuration, sources or
    dependencies, not stale cache; investigate those instead.
+
+### Compiler internal error or symbol type mismatch after a source change
+
+An incremental build can fail straight after source or header changes with either of these, even
+though the sources are correct:
+
+- `xcc1: terminated due to internal unrecoverable error` while compiling a file, which may be
+  one that was not itself edited.
+- `Error: Type of symbol '_S<function>_0' has mismatch with previous definition` at link, naming
+  a function whose declaration has not changed.
+
+Both have been observed with XTC Tools 15.3.1 in an XCommon CMake application with
+`APP_PCA_ENABLE` on, after changing XC source in a dependency, and both went away after a clean
+rebuild of unchanged sources. Before working around the error in the source or reporting a
+compiler fault, run the build's `clean` target and build again:
+
+```sh
+xmake -C build clean
+xmake -C build
+```
+
+The `clean` target also removes the `.build_<config>` directories in the application directory,
+where the pre-compilation analysis (`*.pca.xml`) files are written. These are outside the CMake
+build directory, as is `bin/`, so they are shared by every build directory configured for that
+application. If the error is still there after a clean rebuild it is not stale state; reduce it
+and report it.
 
 ## After building
 
