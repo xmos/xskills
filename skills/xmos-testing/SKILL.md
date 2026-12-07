@@ -1,6 +1,6 @@
 ---
 name: xmos-testing
-description: Use when writing, extending or reviewing tests for XMOS software -- C unit tests with lib_unity, Python/pytest simulator testbenches with test_support (Pyxsim), choosing between host, simulator and hardware testing, defining pass/fail criteria for concurrent or indefinitely-running code, or testing timing and numerical behaviour.
+description: Use when writing, extending or reviewing tests for XMOS software -- C unit tests with lib_unity, Python/pytest simulator (Pyxsim) and hardware (Pyxrun) runners and testbenches with test_support, launching xrun/xsim or on-demand CMake builds from a Python test, choosing between host, simulator and hardware testing, defining pass/fail criteria for concurrent or indefinitely-running code, or testing timing and numerical behaviour.
 ---
 
 # Writing tests for XMOS software
@@ -20,9 +20,11 @@ do not migrate established tests unnecessarily. For new tests:
   Its `LIB_UNITY_AUTO_TEST_RUNNER` option generates a runner per build configuration (one `test_*`
   source per configuration; requires Ruby).
 - **[`test_support`](https://github.com/xmos/test_support)** — Python/pytest infrastructure for
-  simulation. Its `Pyxsim` package runs `xsim` from pytest, drives and samples simulated ports
-  through simulator threads (`Pyxsim.SimThread`), compares output against expected files, reads XE
-  metadata and processes trace-based coverage.
+  simulation and hardware execution. `Pyxsim` runs `xsim` from pytest, drives and samples simulated
+  ports through simulator threads (`Pyxsim.SimThread`), compares output against expected lines or
+  files, reads XE metadata and processes trace-based coverage; `Pyxrun` runs or flashes built
+  applications on a board using the same output checkers, with continuous capture, deadlines and
+  target recovery.
 
 They are complementary: target code built with `lib_unity` or ordinary applications can be run and
 checked by pytest using `test_support`. Pin the versions used (for `test_support`, in the test
@@ -30,10 +32,48 @@ checked by pytest using `test_support`. Pin the versions used (for `test_support
 versions' README, documentation and `examples/` for setup and APIs rather than guessing them; the
 `lib_unity` `examples/` and an existing library's `tests/` directory are good templates.
 
-**Prefer running Pyxsim tests through pytest**, using the repository's fixtures and configuration,
-and select a specific test file, test or parametrised case where possible (for example
-`python -m pytest tests/test_example.py -v`). Use a standalone script only when the repository
-documents it as the intended entry point.
+**Prefer running `test_support` (`Pyxsim` and `Pyxrun`) tests through pytest**, using the
+repository's fixtures and configuration, and select a specific test file, test or parametrised case
+where possible (for example `python -m pytest tests/test_example.py -v`). Use a standalone script
+only when the repository documents it as the intended entry point.
+
+## Run applications from pytest with the shared runners
+
+When the project's pinned `test_support` revision includes `Pyxrun` and `Pyxsim.run()`, one
+package runs a built `.xe` in the simulator or on a board and checks its stdout with the same
+tester:
+
+| Need | Use |
+|---|---|
+| Run in `xsim` and compare output | `Pyxsim.run(xe, tester, capfd=capfd)` |
+| Run on a board until exit and compare output | `Pyxrun.run(xe, tester, adapter_id=..., timeout=...)` |
+| An application that reports a result and keeps running | `Pyxrun.run(..., until=<substring, regex or predicate>)` |
+| Suppress stdout replay on large/benchmark output | `Pyxrun.run(..., echo=False, log_path=...)` |
+| Multi-step interactions, an xSCOPE server (`xscope_app`), or flashing | `Pyxrun.Session` as a context manager |
+| Build the XCommon CMake target for `xe` on demand | `Pyxsim.build(xe)` / `Pyxrun.build(xe)` (same function; raises `BuildError`) |
+| Runtime arguments without rebuilding (e.g. a seed) | `appargs=[...]`; build with `-fcmdline-buffer-bytes=N` large enough for the full `.xe` path (`argv[0]`) plus arguments, or startup traps |
+
+- **Do not write a custom `subprocess` wrapper around `xrun`, `xsim`, `xflash` or `xgdb` in a
+  test.** `Pyxrun` drains output continuously, enforces deadlines, stops helper processes and
+  reconnects with `xgdb` to halt the target (`SessionError` / `SessionTimeout`).
+- `run()` returns `False` on execution or comparison failure, so write `assert Pyxsim.run(...)` /
+  `assert Pyxrun.run(...)`. Without a tester, `True` shows that the application ran, not that it is
+  correct. `Pyxsim.run()` requires pytest's `capfd` fixture when a `tester` is supplied;
+  `Pyxrun.run()` captures output directly and does not take `capfd`.
+- `Pyxrun.run()` defaults to `attach="xscope"`; set `xscope_io_only=True` only when no host-file
+  system calls are used, or `attach="io"` as a JTAG fallback.
+- Neither runner builds, configures CMake or reserves hardware. `build()` requires an
+  already-configured build directory; pass `adapter_id` from a board reservation the test holds.
+- Activate the XTC Tools environment before importing `Pyxsim` or `Pyxrun` (imports load XSI
+  eagerly).
+- Check the pinned `test_support` version or commit in `requirements.txt` first. If it predates
+  these APIs, follow the repository's existing runner and do not bump the pin unless asked.
+  Existing `Pyxsim.run_on_simulator()` (build-and-run) calls are not deprecated; only
+  `Pyxsim.run_on_simulator_()` is deprecated in favour of `Pyxsim.run()`.
+
+See the "Usage" and "Hardware Running" sections of the
+[`test_support` guide](https://github.com/xmos/test_support/blob/develop/doc/rst/test_support.rst)
+for arguments, completion rules, logs and failure types.
 
 ## Python testbenches for hardware interfaces
 
@@ -53,7 +93,8 @@ resolved bus model rather than reasoning about pin state ad hoc. References, for
 project uses:
 
 - [`test_support` guide](https://github.com/xmos/test_support/blob/develop/doc/rst/test_support.rst)
-  — pytest usage, simulator threads, pin access, bus model and tracing.
+  — simulator and hardware runners, on-demand builds, simulator threads, pin access, bus model and
+  tracing.
 - [`examples/pyxsim`](https://github.com/xmos/test_support/tree/develop/examples/pyxsim) — a
   testbench reacting to and driving port changes.
 - [`Pyxsim/pyxsim.py`](https://github.com/xmos/test_support/blob/develop/Pyxsim/pyxsim.py) — plugin
@@ -64,8 +105,8 @@ project uses:
 | Level | Use for |
 |---|---|
 | Host (native build or Python) | Portable logic, reference models and numerical comparison |
-| Simulator (`xsim`, `test_support`) | XCORE APIs, resources, threads and channels; protocols driven through simulated ports |
-| Hardware | Physical peripherals, real timing and end-to-end behaviour |
+| Simulator (`xsim`, `Pyxsim`) | XCORE APIs, resources, threads and channels; protocols driven through simulated ports |
+| Hardware (`xrun`, `Pyxrun`) | Physical peripherals, real timing and end-to-end behaviour |
 
 Simulator wall-clock time is not target time, and unmodelled peripherals are not validated by
 simulation; see [`xmos-run-and-simulate`](../xmos-run-and-simulate/SKILL.md). Keep simulator tests
@@ -75,9 +116,10 @@ small, since simulation is much slower than hardware.
 
 - Define explicit pass/fail criteria: assertions, an expected-output comparison or checked state. A
   successful build, silence, or reaching a cycle limit is not a pass.
-- Bound every run (for example `--max-cycles` plus a process timeout) and make finite tests
-  terminate. For code that normally runs indefinitely, check a defined observation within the
-  bound rather than waiting for exit.
+- Bound every run (for example `--max-cycles` plus a process timeout in simulation, or `timeout=`
+  on hardware) and make finite tests terminate. For code that normally runs indefinitely, check a
+  defined observation within the bound (such as `Pyxrun.run(..., until=...)` or
+  `Session.wait_for_output(...)`) rather than waiting for exit.
 - For concurrent code, start every channel peer and fixture the test depends on, so a missing
   participant shows up as a failure rather than a hang.
 
