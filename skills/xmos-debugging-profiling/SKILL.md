@@ -55,12 +55,14 @@ To debug in the simulator instead of on hardware, run `connect -s` instead of `c
 Tip: `(gdb) start` is shorthand for `load` + `break main` + `continue` in a single command, for the
 common case of wanting to stop at the very beginning of `main`.
 
-Use `--batch` for scripted debugging; it terminates on a script error or once all commands have
-run, returning an error code if it terminates unexpectedly. Check both the exit status and the
-expected stop condition (for example the breakpoint-hit message). With `--return-child-result`,
-XGDB returns the target program's exit code, or 1 if the script ends before the program completes;
-that 1 need not mean the debugging task failed. See
-[Using XGDB in scripts](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xgdb-manual/xgdb-manual.html#using-xgdb-in-scripts).
+Use `--batch` for scripted debugging; see
+[Using XGDB in scripts](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xgdb-manual/xgdb-manual.html#using-xgdb-in-scripts)
+for the options. If the script intentionally ends at a breakpoint before the target program
+exits, check for the expected breakpoint hit and avoid relying on a specific early-stop exit
+code from `--return-child-result`.
+
+<!-- Maintainer follow-up (XTC documentation issue 66): once the corrected manual is public,
+review the early-stop advice against the XTC releases this skill covers. -->
 
 ## Interpreting a runtime exception from `xrun`/`xgdb`
 

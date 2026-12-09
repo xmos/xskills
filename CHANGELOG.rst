@@ -10,6 +10,12 @@ UNRELEASED
     XCommon CMake (lib_i2c 6.4.1, lib_i2s 6.0.1).
   * FIXED:     xSCOPE probe example uses the generated upper-case probe
     identifier.
+  * FIXED:     Corrected guidance for hardware timer triggers, PAR_JOBS thread
+    budgeting and lock hand-over.
+  * FIXED:     Corrected build and flashing guidance for XN inputs and
+    upgrade-only images, with links to the tools manuals.
+  * FIXED:     Clarified xSCOPE text output in xsim, simulator Loopback plugin
+    filenames and early stops in scripted XGDB sessions.
 
 1.0.2
 -----

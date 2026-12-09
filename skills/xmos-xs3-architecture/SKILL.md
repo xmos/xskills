@@ -156,10 +156,9 @@ transfers don't contend with each other.
 
 ## Locks
 
-A **lock** resource is claimed with a blocking input and released with an output; a thread that
-tries to claim an already-held lock is queued and unblocked in order once it's released. This is
-the primitive behind mutual exclusion on XS3 when threads must share a resource that isn't itself
-safely divisible between them.
+Use a hardware lock for mutual exclusion when threads on a tile share a resource. Do not rely on
+first-come, first-served hand-over: the [XS3 Architecture manual's Locks section](https://www.xmos.com/documentation/XM-014007-PS/html/doc/rst/xs3-arch-inst.html#locks)
+describes how a lock is claimed and released without specifying the queue order.
 
 ## Timers
 
