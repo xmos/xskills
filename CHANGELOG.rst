@@ -6,6 +6,10 @@ UNRELEASED
 
   * ADDED:     Build-system guidance to try a clean rebuild when xcc reports an
     internal error, or a symbol type mismatch at link, after a source change.
+  * FIXED:     Build-system example now pins dependency releases that support
+    XCommon CMake (lib_i2c 6.4.1, lib_i2s 6.0.1).
+  * FIXED:     xSCOPE probe example uses the generated upper-case probe
+    identifier.
 
 1.0.2
 -----

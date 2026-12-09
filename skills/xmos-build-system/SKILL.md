@@ -72,7 +72,7 @@ project(app_example)
 set(XMOS_SANDBOX_DIR ${CMAKE_CURRENT_LIST_DIR}/../..)   # only needed if there are dependencies
 set(APP_HW_TARGET XCORE-AI-EXPLORER)                    # or a local .xn file, e.g. xk-316-mc.xn
 set(APP_COMPILER_FLAGS -g -O3 -Wall)
-set(APP_DEPENDENT_MODULES "lib_i2c(6.1.1)" "lib_i2s(5.0.0)")   # quoted - contains parentheses
+set(APP_DEPENDENT_MODULES "lib_i2c(6.4.1)" "lib_i2s(6.0.1)")   # quoted - contains parentheses
 
 XMOS_REGISTER_APP()
 ```
@@ -97,8 +97,11 @@ dependency that lives inside another repository). Do not guess variable names or
 from another version.
 
 Dependency entries are quoted strings because they contain parentheses, e.g.
-`"lib_i2c(6.1.1)"`. Pin exact versions for library repositories as described in
+`"lib_i2c(6.4.1)"`. Pin exact versions for library repositories as described in
 [dependency version pinning](../xmos-library-repo-style/SKILL.md#dependency-version-pinning).
+The pinned release must support XCommon CMake, i.e. contain `<lib>/lib_build_info.cmake`; older
+releases fetch successfully but configuration then fails with `include could not find requested
+file: .../lib_build_info.cmake` (for example `lib_i2c` 6.1.1 and `lib_i2s` 5.0.0).
 
 ### Multiple applications: share one `deps.cmake`
 

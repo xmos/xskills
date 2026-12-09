@@ -218,8 +218,11 @@ signal value over time) to a VCD file for viewing in a waveform viewer such as G
 
 ```c
 #include <xscope.h>
-xscope_int(MyProbe, value);
+xscope_int(MYPROBE, value);
 ```
+
+The build generates an identifier for each probe from its `name` in upper case: `MyProbe` is
+`MYPROBE` in code. Using the name as written fails with `use of undeclared identifier 'MyProbe'`.
 
 ```sh
 xrun --xscope --xscope-file xscope.vcd a.xe
