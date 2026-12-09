@@ -7,7 +7,7 @@ pipeline {
     agent none
 
     environment {
-        INFR_APPS_VERSION = 'fix/software-only-release'
+        INFR_APPS_VERSION = 'v4.0.0'
     }
 
     options {
