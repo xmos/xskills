@@ -117,6 +117,15 @@ For clock blocks on XTC Tools 15.3.1, include `<xs1.h>` before
 [`<xcore/clock.h>`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#xcore-clock-h)
 to avoid an undeclared `XS1_CLK_REF` or `XS1_CLK_XCORE` error.
 
+On XS3, a native 16-bit port supports a 16-bit buffered transfer; setting that width on a
+narrower port traps (verified in XTC 15.3.1 xsim). The XTC 15.3 API entries for
+[`port_start_buffered()`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_start_buffered)
+and [`port_set_transfer_width()`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_set_transfer_width)
+omit the native 16-bit case.
+
+<!-- Maintainer follow-up (lib_xcore issue 83; XTC documentation issue 69): once the
+corrected API reference is public, replace this discrepancy note with a pointer to it. -->
+
 For buffered timed input, pass the **last sample's port timestamp** to `port_in_at_time()`.
 For example, a 32-bit word sampled on consecutive clocks on a 1-bit port ends 31 ticks after
 its first sample. See

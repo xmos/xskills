@@ -14,6 +14,7 @@ UNRELEASED
     port input waits, timer cases in select and XTC 15.3.1 clock header order.
   * FIXED:     Clarified that a buffered timed input targets the timestamp of
     the last sample in the returned word.
+  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports.
 
 1.0.2
 -----
