@@ -53,13 +53,15 @@ tester:
 | Build the XCommon CMake target for `xe` on demand | `Pyxsim.build(xe)` / `Pyxrun.build(xe)` (same function; raises `BuildError`) |
 | Runtime arguments without rebuilding (e.g. a seed) | `appargs=[...]`; build with `-fcmdline-buffer-bytes=N` large enough for the full `.xe` path (`argv[0]`) plus arguments, or startup traps |
 
-- **Do not write a custom `subprocess` wrapper around `xrun`, `xsim`, `xflash` or `xgdb` in a
-  test.** `Pyxrun` drains output continuously, enforces deadlines, stops helper processes and
-  reconnects with `xgdb` to halt the target (`SessionError` / `SessionTimeout`).
-- `run()` returns `False` on execution or comparison failure, so write `assert Pyxsim.run(...)` /
-  `assert Pyxrun.run(...)`. Without a tester, `True` shows that the application ran, not that it is
-  correct. `Pyxsim.run()` requires pytest's `capfd` fixture when a `tester` is supplied;
-  `Pyxrun.run()` captures output directly and does not take `capfd`.
+- Prefer the shared runners over custom `subprocess` wrappers. `Pyxrun` drains output continuously,
+  enforces deadlines and attempts to halt the target with `xgdb` on teardown. For an attached
+  session, host process cleanup stops `xrun` and its helpers on POSIX; on Windows it stops only
+  `xrun`.
+- In pytest, use `assert Pyxsim.run(...)` or `assert Pyxrun.run(...)`. A runner can return `False`
+  on failure, but `AssertiveComparisonTester` raises `AssertionError` on a mismatch, and errors
+  such as invalid configuration or launch failures can propagate. Without a tester, `True` shows
+  that the application ran, not that it is correct. `Pyxsim.run()` requires pytest's `capfd`
+  fixture when given a tester; `Pyxrun.run()` captures output directly and does not take `capfd`.
 - `Pyxrun.run()` defaults to `attach="xscope"`; set `xscope_io_only=True` only when no host-file
   system calls are used, or `attach="io"` as a JTAG fallback.
 - Neither runner builds, configures CMake or reserves hardware. `build()` requires an
