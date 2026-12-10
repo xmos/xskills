@@ -10,6 +10,8 @@ UNRELEASED
     XCommon CMake (lib_i2c 6.4.1, lib_i2s 6.0.1).
   * FIXED:     xSCOPE probe example uses the generated upper-case probe
     identifier.
+  * FIXED:     Clarified lib_xcore guidance for matching channel transfers,
+    port input waits, timer cases in select and XTC 15.3.1 clock header order.
 
 1.0.2
 -----

@@ -88,9 +88,10 @@ int main(void) {
 }
 ```
 
-- Standard channels are **blocking/handshaking**: both ends must transact for a transfer to
-  complete. Run the sender and receiver concurrently; a send followed by a receive
-  on the same thread can deadlock before reaching the receive.
+- Standard channels are **blocking/handshaking**. Run the peers concurrently and match
+  sends and receives in order and width (e.g. `chan_out_word()` with `chan_in_word()`).
+  Mismatches can deadlock or trap; see the
+  [C programming guide's channel examples](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/quick-start/c-programming-guide/index.html#channels).
 - `xcore/channel_streaming.h` provides `s_chan_*` equivalents with no handshake, for higher
   throughput and less synchronisation.
   Free streaming channels as soon as possible — they hold switch routing capacity open,
@@ -107,10 +108,14 @@ Port handles come from `platform.h`/`xs1.h` (e.g. `XS1_PORT_4D`).
 port_t p = XS1_PORT_1A;
 port_enable(p);
 port_out(p, 1);
-port_set_trigger_in_not_equal(p, 0);   // block until the pin changes from 0
-port_in(p);
+port_set_trigger_in_not_equal(p, 0);
+port_in(p);                           // wait for a nonzero input
 port_disable(p);
 ```
+
+For clock blocks on XTC Tools 15.3.1, include `<xs1.h>` before
+[`<xcore/clock.h>`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#xcore-clock-h)
+to avoid an undeclared `XS1_CLK_REF` or `XS1_CLK_XCORE` error.
 
 ## Hardware timers: `xcore/hwtimer.h`
 
@@ -152,11 +157,16 @@ on_port:
 
 `select` lets one thread wait on channels, ports, and timers simultaneously and react to
 a ready event — this is the idiomatic alternative to polling on XS3. Use
-`CASE_GUARD_THEN` to make a case conditional on a runtime guard expression.
+`CASE_GUARD_THEN` to make a case conditional on a runtime guard expression. Use the guard to
+disable a timer case: `hwtimer_clear_trigger_time()` clears its deadline, leaving an enabled
+timer case immediately ready.
 
 This example shows dispatch structure only. Each handler must perform the appropriate
 resource operation: consume channel input, or read the port and update its trigger
 condition as required. Selecting an event does not perform those operations automatically.
+For a recurring timer case, read the timer and set its next deadline with
+`hwtimer_change_trigger_time()` before waiting again, as shown in the
+[XTC select example](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/prog-ref/cheat.html#select-blocks).
 
 If multiple events are ready, `SELECT_RES` does not guarantee which is selected
 (`SELECT_RES_ORDERED` provides priority ordering at extra cost). Keep handlers bounded;
