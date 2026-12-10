@@ -117,6 +117,17 @@ For clock blocks on XTC Tools 15.3.1, include `<xs1.h>` before
 [`<xcore/clock.h>`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#xcore-clock-h)
 to avoid an undeclared `XS1_CLK_REF` or `XS1_CLK_XCORE` error.
 
+For buffered timed input, pass the **last sample's port timestamp** to `port_in_at_time()`.
+For example, a 32-bit word sampled on consecutive clocks on a 1-bit port ends 31 ticks after
+its first sample. See
+[AN03003, section 7](https://www.xmos.com/documentation/XM-015262-AN/html/doc/rst/an03003.html).
+This was verified in XTC 15.3.1 xsim; the
+[XTC 15.3 API reference](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_in_at_time)
+incorrectly describes the timestamp as the start of buffered capture.
+
+<!-- Maintainer follow-up (lib_xcore issue 82; XTC documentation issue 68): once the
+corrected API reference is public, remove the discrepancy note and point to that reference. -->
+
 ## Hardware timers: `xcore/hwtimer.h`
 
 ```c

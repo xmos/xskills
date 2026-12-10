@@ -12,6 +12,8 @@ UNRELEASED
     identifier.
   * FIXED:     Clarified lib_xcore guidance for matching channel transfers,
     port input waits, timer cases in select and XTC 15.3.1 clock header order.
+  * FIXED:     Clarified that a buffered timed input targets the timestamp of
+    the last sample in the returned word.
 
 1.0.2
 -----
