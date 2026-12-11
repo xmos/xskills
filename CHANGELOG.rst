@@ -4,6 +4,12 @@ xskills change log
 UNRELEASED
 ----------
 
+  * ADDED:     Guidance on stale buffered output timestamps and scheduling
+    the next port transfer.
+  * ADDED:     Testing guidance for shared ``test_support`` hardware and simulator
+    runners (``Pyxrun.run()``, ``Pyxrun.Session``, ``Pyxsim.run()``, ``build()``
+    and ``appargs``), discouraging custom ``xrun``/``xsim`` subprocess wrappers in
+    pytest tests.
   * ADDED:     Build-system guidance to try a clean rebuild when xcc reports an
     internal error, or a symbol type mismatch at link, after a source change.
   * FIXED:     Build-system example now pins dependency releases that support
@@ -16,6 +22,11 @@ UNRELEASED
     upgrade-only images, with links to the tools manuals.
   * FIXED:     Clarified xSCOPE text output in xsim, simulator Loopback plugin
     filenames and early stops in scripted XGDB sessions.
+  * FIXED:     Clarified lib_xcore guidance for matching channel transfers,
+    port input waits, timer cases in select and XTC 15.3.1 clock header order.
+  * FIXED:     Clarified that a buffered timed input targets the timestamp of
+    the last sample in the returned word.
+  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports. 
 
 1.0.2
 -----
