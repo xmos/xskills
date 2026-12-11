@@ -137,6 +137,18 @@ incorrectly describes the timestamp as the start of buffered capture.
 <!-- Maintainer follow-up (lib_xcore issue 82; XTC documentation issue 68): once the
 corrected API reference is public, remove the discrepancy note and point to that reference. -->
 
+After a buffered `port_out()`, `port_get_trigger_time()` can still report the previous
+transfer. Use [`port_sync()`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_sync)
+before reading the new timestamp. It marks the start of the transfer, even though the sync
+waits for the transfer to finish. When scheduling from that timestamp, allow for the clocks
+already spent shifting the transfer and the time needed to queue the next outputs. The
+three-tick lead in [AN03002 §3](https://www.xmos.com/documentation/XM-015260-AN/html/doc/rst/an03002.html)
+missed the deadline at a 25 MHz port clock with `-O0` in XTC 15.3.1 xsim and waited for the
+port counter to wrap.
+
+<!-- Maintainer follow-up (AN03002 issue 3): once the corrected application note is public,
+replace the discrepancy note with a pointer to the corrected example. -->
+
 ## Hardware timers: `xcore/hwtimer.h`
 
 ```c

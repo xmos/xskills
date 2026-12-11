@@ -15,6 +15,8 @@ UNRELEASED
   * FIXED:     Clarified that a buffered timed input targets the timestamp of
     the last sample in the returned word.
   * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports.
+  * ADDED:     Guidance on stale buffered output timestamps and scheduling
+    the next port transfer.
 
 1.0.2
 -----
