@@ -54,6 +54,12 @@ application in a multi-app sandbox, pass its target name: `xmake -C build <app_n
 <app_name>` do not work here and fail with `CMake Error: Generator: execution of make failed` —
 always drive the build through `xmake`, not `cmake --build`.
 
+Reuse the existing build directory for iterative source changes. Rerun
+`xmake -C build` with the project's build directory to rebuild incrementally.
+If you need to change CMake options for that build, reconfigure in the same
+directory. Use a separate directory for a distinct build configuration or
+[to diagnose a stale cache](#suspected-stale-build-cache).
+
 On Windows, `xmake -j` does not speed up an `xcc` build: compiles still run one at a time however
 many jobs are requested. When several independent builds are needed (other targets, other
 configurations, a native build in WSL), run them side by side as separate processes instead of
