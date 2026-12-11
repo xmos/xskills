@@ -4,6 +4,10 @@ xskills change log
 UNRELEASED
 ----------
 
+  * ADDED:     Testing guidance for shared ``test_support`` hardware and simulator
+    runners (``Pyxrun.run()``, ``Pyxrun.Session``, ``Pyxsim.run()``, ``build()``
+    and ``appargs``), discouraging custom ``xrun``/``xsim`` subprocess wrappers in
+    pytest tests.
   * ADDED:     Build-system guidance to try a clean rebuild when xcc reports an
     internal error, or a symbol type mismatch at link, after a source change.
   * FIXED:     Build-system example now pins dependency releases that support

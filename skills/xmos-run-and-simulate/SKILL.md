@@ -60,6 +60,10 @@ or other task-specific observation before treating the run as successful.
   background/a separate async process rather than waiting on it synchronously, and stop it
   explicitly (e.g. `Ctrl-C`, or killing the process) once you've captured what you need, rather
   than waiting for it to exit on its own.
+- In automated Python/pytest tests, prefer `Pyxrun.run(..., until=...)` or `Pyxrun.Session` when the
+  project's pinned `test_support` revision includes `Pyxrun`. See
+  [shared runner guidance](../xmos-testing/SKILL.md#run-applications-from-pytest-with-the-shared-runners)
+  for output capture, deadlines and target recovery.
 
 Other useful `xrun` options: `--jtag-speed <n>` (JTAG clock divider, default 0, max 70; clock =
 25/(n+2) MHz), `--noreset` (don't reset devices before loading), `--attach` (attach to an already
