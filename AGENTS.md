@@ -234,6 +234,7 @@ points here. Changes to them affect all those repos, so:
 | Skill | Use when... |
 |---|---|
 | [`xmos-capability-discovery`](./skills/xmos-capability-discovery/SKILL.md) | Finding existing XMOS libraries, reference applications and examples; verifying capability, version and device compatibility through accessible official sources. |
+| [`xmos-branding`](./skills/xmos-branding/SKILL.md) | Answering users about XMOS or writing or reviewing XMOS technical documentation for product spelling (XCORE.AI, XCORE-200), board names and public documentation links. |
 | [`xmos-environment-setup`](./skills/xmos-environment-setup/SKILL.md) | Before running any XTC Tools command or XCommon CMake build: activating the environment (one-command `scripts/xtc.ps1` wrapper for PowerShell), or diagnosing "command not found" for `xcc`/`xrun`/`xsim`. |
 | [`xmos-toolchain-paths`](./skills/xmos-toolchain-paths/SKILL.md) | Locating XMOS headers, libraries or the CMake build system on disk; resolving `#include` errors for `xcore/*.h`, `xs1.h`, `platform.h`. |
 | [`xmos-build-system`](./skills/xmos-build-system/SKILL.md) | Building an XMOS application from the command line, with XCommon CMake or with `xcc` directly. |
@@ -245,7 +246,7 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-xs3-architecture`](./skills/xmos-xs3-architecture/SKILL.md) | Reasoning about XS3 hardware concepts: tiles, hardware threads, channels, ports, timers, locks, events/interrupts, memory model. |
 | [`xmos-c-programming`](./skills/xmos-c-programming/SKILL.md) | Writing multicore XMOS C code with `lib_xcore`: parallel tasks, channels, ports, timers, `select`. |
 | [`xmos-multi-tile-architecture`](./skills/xmos-multi-tile-architecture/SKILL.md) | Structuring a multi-tile application: placing entry-points on `tile[N]`, passing chanends between tiles, writing the top-level multi-tile XC file, accessing I/O on another tile, regular vs streaming channels. |
-| [`xmos-clock-domains`](./skills/xmos-clock-domains/SKILL.md) | Understanding xcore.ai clock domains (System/Secondary PLL, reference/switch/tile clocks), changing frequencies via the XN file or PLL registers, or diagnosing timing measurements after a clock change. |
+| [`xmos-clock-domains`](./skills/xmos-clock-domains/SKILL.md) | Understanding XCORE.AI clock domains (System/Secondary PLL, reference/switch/tile clocks), changing frequencies via the XN file or PLL registers, or diagnosing timing measurements after a clock change. |
 | [`xmos-pin-mapping`](./skills/xmos-pin-mapping/SKILL.md) | Understanding selecting I/O pins and XCORE pacakges. |
 | [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) | Understanding timers, port-clocks, real-time concurrency, and combining multiple real-time tasks. |
 | [`xmos-embedded-c-practices`](./skills/xmos-embedded-c-practices/SKILL.md) | Writing or reviewing embedded C for correctness/safety: no malloc, stack sizing, no unbounded recursion, VPU copies/fills. |
