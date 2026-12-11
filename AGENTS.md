@@ -92,6 +92,10 @@ functionality. Use
 and verify candidates. Prefer supported implementations for new development;
 only recommend a successor when confirmed.
 
+When working on an application, use the existing library APIs and put new
+application behaviour in the application. If a dependency needs a fix or a new
+feature, raise it separately unless the task includes changing that dependency.
+
 **Native skill installation is optional.** Use the agent's native skill-loading
 mechanism when available, or read the same `SKILL.md` files directly from an
 accessible local checkout or the GitHub repository. Supporting references,

@@ -27,6 +27,10 @@ UNRELEASED
   * FIXED:     Clarified that a buffered timed input targets the timestamp of
     the last sample in the returned word.
   * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports. 
+  * ADDED:     Guidance to reuse the existing build directory for iterative
+    builds (#29).
+  * ADDED:     Guidance to keep application changes out of dependency sources
+    unless a dependency change is part of the task (#30).
 
 1.0.2
 -----
