@@ -128,11 +128,10 @@ Because a test suite that takes seconds on silicon can take tens of minutes in `
 ### Output and buffering in simulator tests
 
 Hardware host-I/O runs use `xrun --xscope a.xe` (preferred when configured) or
-`xrun --io a.xe` (fallback). For ordinary simulated standard I/O, use `xsim a.xe`
-without those hardware I/O flags. To exercise xSCOPE in simulation, use the simulator's
-own `--xscope` syntax, for example `xsim --xscope "-offline xscope.vcd" a.xe`. Consult the
-[XSIM tutorial](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/using-xsim.html)
-for simulated host I/O and xSCOPE options.
+`xrun --io a.xe` (fallback). For ordinary simulated standard I/O, use `xsim a.xe`.
+If the build redirects text I/O to xSCOPE (`ioMode="basic"` or `"timed"`), plain `xsim`
+can finish without displaying that output. Run it with `--xscope` as shown in
+[Using xSCOPE during simulation](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/using-xsim.html#using-xscope-during-simulation).
 
 For API selection and buffering, use
 [`xmos-printing-logging`](../xmos-printing-logging/SKILL.md), rather than selecting a printing
@@ -195,7 +194,9 @@ Useful options:
   [`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md).
 - `--xscope "-offline <file>"` or `--xscope "-realtime <host:port>"` — exercise xSCOPE code paths in
   simulation.
-- `--plugin LoopbackPort.dll ...` — loop back two ports to model an external peripheral connection.
+- [Loopback plugin](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xsim-manual/xsim-manual.html#loopback-plugin-options) —
+  connect two simulated ports. The manual's example uses `LoopbackPort.dll` on Windows; use
+  `LoopbackPort.so` on macOS and Linux.
 - `--stats` — prints per-core instruction counts and switch token counts on exit.
 
 You can also launch the simulator from inside `xgdb` instead of connecting to real hardware, by
