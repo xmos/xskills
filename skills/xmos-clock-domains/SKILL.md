@@ -78,6 +78,9 @@ reset effects, and system-wide versus per-tile scope. Do not generalise one divi
 encoding to all fields or reuse a workaround without checking its device/revision scope.
 For multi-tile changes, establish affected tiles and documented reset/reconfiguration order.
 
+See [simulator clock limitations](../xmos-run-and-simulate/SKILL.md#clock-and-peripheral-modelling)
+before using `xsim` to check runtime clock changes.
+
 Check the proposed configuration against the device's operating conditions and the
 requirements of every affected consumer, including communications and externally clocked
 components. Preserve required relationships between domains during transitions as well

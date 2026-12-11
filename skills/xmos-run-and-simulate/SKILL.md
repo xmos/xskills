@@ -106,6 +106,17 @@ Use hardware (`xrun`) to validate real peripheral timing and end-to-end system b
 Source verified against the installed XTC Tools 15.3.1 manual at
 `doc/html/tools-guide/tools-ref/cmd-line-tools/xsim-manual/xsim-manual.html`.
 
+### Clock and peripheral modelling
+
+On XU316 with XTC Tools 15.3.1, set simulated clock rates in the XN file:
+successful runtime writes to the system PLL or clock dividers can leave
+simulated timing unchanged. Some secondary PLL, application clock, USB, MIPI
+and watchdog register accesses fail. XN link encoding and delay changes may
+leave simulated transfer timing unchanged.
+
+<!-- Maintainer follow-up (XTC documentation issue 70): replace these details
+with a link to the XSIM manual's model limitations once published. -->
+
 ### Keep simulator runs to a minimum
 
 Because a test suite that takes seconds on silicon can take tens of minutes in `xsim`, default to

@@ -31,6 +31,8 @@ UNRELEASED
     builds (#29).
   * ADDED:     Guidance to keep application changes out of dependency sources
     unless a dependency change is part of the task (#30).
+  * ADDED:     Guidance on XSIM clock, peripheral register and link timing
+    limitations on XU316.
 
 1.0.2
 -----
