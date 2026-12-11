@@ -6,6 +6,8 @@ UNRELEASED
 
   * ADDED:     Branding guidance for product and board names, case-sensitive
     identifiers, and public documentation links.
+  * ADDED:     A USB Audio porting skill that points to the custom-hardware
+    workflow in the USB Audio User Guide (#2).
 
 1.0.3
 -----

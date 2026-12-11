@@ -235,6 +235,7 @@ points here. Changes to them affect all those repos, so:
 |---|---|
 | [`xmos-capability-discovery`](./skills/xmos-capability-discovery/SKILL.md) | Finding existing XMOS libraries, reference applications and examples; verifying capability, version and device compatibility through accessible official sources. |
 | [`xmos-branding`](./skills/xmos-branding/SKILL.md) | Answering users about XMOS or writing or reviewing XMOS technical documentation for product spelling (XCORE.AI, XCORE-200), board names and public documentation links. |
+| [`xmos-usb-audio-porting`](./skills/xmos-usb-audio-porting/SKILL.md) | Porting USB Audio to a custom board: choosing the reference app or template, adapting its XN and codec hooks, and validating USB and audio on hardware. |
 | [`xmos-environment-setup`](./skills/xmos-environment-setup/SKILL.md) | Before running any XTC Tools command or XCommon CMake build: activating the environment (one-command `scripts/xtc.ps1` wrapper for PowerShell), or diagnosing "command not found" for `xcc`/`xrun`/`xsim`. |
 | [`xmos-toolchain-paths`](./skills/xmos-toolchain-paths/SKILL.md) | Locating XMOS headers, libraries or the CMake build system on disk; resolving `#include` errors for `xcore/*.h`, `xs1.h`, `platform.h`. |
 | [`xmos-build-system`](./skills/xmos-build-system/SKILL.md) | Building an XMOS application from the command line, with XCommon CMake or with `xcc` directly. |
