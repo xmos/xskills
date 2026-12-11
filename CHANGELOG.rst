@@ -14,6 +14,13 @@ UNRELEASED
     XCommon CMake (lib_i2c 6.4.1, lib_i2s 6.0.1).
   * FIXED:     xSCOPE probe example uses the generated upper-case probe
     identifier.
+  * FIXED:     Clarified lib_xcore guidance for matching channel transfers,
+    port input waits, timer cases in select and XTC 15.3.1 clock header order.
+  * FIXED:     Clarified that a buffered timed input targets the timestamp of
+    the last sample in the returned word.
+  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports.
+  * ADDED:     Guidance on stale buffered output timestamps and scheduling
+    the next port transfer.
 
 1.0.2
 -----
