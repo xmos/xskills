@@ -1,6 +1,12 @@
 xskills change log
 ==================
 
+UNRELEASED
+----------
+
+  * ADDED:     Branding guidance for product and board names, case-sensitive
+    identifiers, and public documentation links.
+
 1.0.3
 -----
 
