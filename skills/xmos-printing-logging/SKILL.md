@@ -115,7 +115,7 @@ transport from visible stdout.
 The documented xSCOPE `ioMode` accelerates **write** syscalls; other calls such as `read` still
 use JTAG. Consult the FAQ before relying on file-I/O semantics.
 
-For execution flags, simulator xSCOPE options and long-running applications, see
-[`xmos-run-and-simulate`](../xmos-run-and-simulate/SKILL.md). For structured/waveform data rather
-than formatted text, see the xSCOPE probes in
+For simulated text I/O and missing output, see
+[Output and buffering in simulator tests](../xmos-run-and-simulate/SKILL.md#output-and-buffering-in-simulator-tests).
+For structured or waveform data, see the xSCOPE probes in
 [`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md#xscope-data-probes).

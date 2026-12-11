@@ -46,8 +46,10 @@ xflash --factory a.xe --upgrade 1 a_v2.xe --upgrade 2 a_v3.xe
 - `--factory <xe-file> [size]` — at most one; `size` pads the space reserved for it (e.g. `256k`).
 - `--upgrade <id> <xe-file> [size]` — `id` must be a unique number greater than 0; multiple
   `--upgrade` entries are inserted in the order given.
-- If no `--factory` image is given, a single `--upgrade` image may instead be written straight to a
-  file with `-o` (see below) rather than programmed directly.
+- For an upgrade-only image written with `--upgrade` and `-o`, set
+  [`--factory-version`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-factory-version)
+  to the tools release master version used to build the installed factory image. Without it,
+  `xflash` reports `F03119`.
 - `--boot-partition-size <n>` overrides the default (whole-device) boot partition size.
 
 ## Selecting the target device

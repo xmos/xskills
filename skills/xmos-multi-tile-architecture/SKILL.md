@@ -55,6 +55,8 @@ xrun --xscope a.xe
 ```
 
 If the board cannot support xSCOPE, omit `text.xscope` and use `xrun --io a.xe` as a fallback.
+For the `text.xscope` build in the simulator, see
+[Output and buffering in simulator tests](../xmos-run-and-simulate/SKILL.md#output-and-buffering-in-simulator-tests).
 
 The `extern "C"` block forward-declares the C entry points so the XC file can reference them; the
 functions themselves are ordinary C, compiled and reasoned about like anything else in

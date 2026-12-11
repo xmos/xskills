@@ -43,9 +43,9 @@ void run(void) {
 }
 ```
 
-- Each `PJOB` runs on its own thread of the **current tile**.
-- The number of jobs is hard-limited by the number of available threads on that tile; if there
-  aren't enough, this is a **runtime trap**, not a compile error — don't over-subscribe a tile.
+- Budget threads on the **current tile**: the first `PJOB` reuses the calling thread, so `N`
+  jobs need `N - 1` additional threads. If the link-time check reports `Constraints check FAILED`,
+  compare `Cores available` with `used` for that tile.
 - Jobs return `void`; communicate through channels or pass disjoint output storage
   whose lifetime extends until the jobs join, then read the results after `PAR_JOBS` returns.
 - The threads in a `PAR_JOBS` are implicitly created with a **synchroniser** that implements
@@ -54,6 +54,12 @@ void run(void) {
   `PAR_SYNC` must be passed to each thread. It is of type `synchronizer_t`
   and the barrier is passed by each thread calling
   `par_jobs_synchronize(...)` on the synchroniser.
+
+For macro usage and examples, see the XTC programming guide's
+[Parallel execution](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/quick-start/c-programming-guide/index.html#parallel-execution) section.
+
+<!-- Maintainer follow-up (XTC documentation issue 67): once the corrected guide is public,
+review the thread-budgeting note and keep any troubleshooting advice the guide does not cover. -->
 
 ## Channels: `xcore/channel.h`
 

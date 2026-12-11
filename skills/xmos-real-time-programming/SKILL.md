@@ -22,8 +22,10 @@ owns timer scheduling and real-time design reasoning. Related skills cover the r
 Hardware timers count ticks of the reference clock (100 MHz by default; use the configured
 frequency, see [`xmos-clock-domains`](../xmos-clock-domains/SKILL.md)) in a 32-bit counter, which
 wraps every 2^32 ticks — approximately 42.95 seconds at 100 MHz. A thread can wait for a timer to be
-*after* a specific time by setting the trigger `hwtimer_set_trigger(tmr, time)` and subsequently
-inputting from the timer. Using a select construct enables the program to implement time-outs.
+*after* a specific time by setting the trigger with
+[`hwtimer_set_trigger_time`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.hwtimer_set_trigger_time)
+and then inputting from the timer. Using a select construct enables the program to implement
+time-outs.
 
 The "after" comparison only works within half that range: a deadline up to 2^31 ticks in the future
 is waited for, and anything up to 2^31 ticks in the past counts as already passed. To wait longer

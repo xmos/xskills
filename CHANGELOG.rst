@@ -4,6 +4,8 @@ xskills change log
 UNRELEASED
 ----------
 
+  * ADDED:     Guidance on stale buffered output timestamps and scheduling
+    the next port transfer.
   * ADDED:     Testing guidance for shared ``test_support`` hardware and simulator
     runners (``Pyxrun.run()``, ``Pyxrun.Session``, ``Pyxsim.run()``, ``build()``
     and ``appargs``), discouraging custom ``xrun``/``xsim`` subprocess wrappers in
@@ -14,13 +16,17 @@ UNRELEASED
     XCommon CMake (lib_i2c 6.4.1, lib_i2s 6.0.1).
   * FIXED:     xSCOPE probe example uses the generated upper-case probe
     identifier.
+  * FIXED:     Corrected guidance for hardware timer triggers, PAR_JOBS thread
+    budgeting and lock hand-over.
+  * FIXED:     Corrected build and flashing guidance for XN inputs and
+    upgrade-only images, with links to the tools manuals.
+  * FIXED:     Clarified xSCOPE text output in xsim, simulator Loopback plugin
+    filenames and early stops in scripted XGDB sessions.
   * FIXED:     Clarified lib_xcore guidance for matching channel transfers,
     port input waits, timer cases in select and XTC 15.3.1 clock header order.
   * FIXED:     Clarified that a buffered timed input targets the timestamp of
     the last sample in the returned word.
-  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports.
-  * ADDED:     Guidance on stale buffered output timestamps and scheduling
-    the next port transfer.
+  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports. 
   * ADDED:     Guidance to reuse the existing build directory for iterative
     builds (#29).
   * ADDED:     Guidance to keep application changes out of dependency sources

@@ -48,11 +48,9 @@ xmake -C build
 ```
 
 This produces the built `.xe` executable(s) under `bin/` (per-application, per-configuration).
-`xmake` is a bundled build of GNU Make, provided for convenience. To build/rebuild only one
-application in a multi-app sandbox, pass its target name: `xmake -C build <app_name>` (e.g.
-`xmake -C build app_lovo`). Plain CMake driver invocations like `cmake --build build --target
-<app_name>` do not work here and fail with `CMake Error: Generator: execution of make failed` —
-always drive the build through `xmake`, not `cmake --build`.
+Use `xmake` as shown in the [XCommon CMake Quick Start](https://www.xmos.com/documentation/XM-015090-PC/html/doc/quick_start.html).
+To build only one application in a multi-app sandbox, pass its target name:
+`xmake -C build <app_name>` (e.g. `xmake -C build app_lovo`).
 
 Reuse the existing build directory for iterative source changes. Rerun
 `xmake -C build` with the project's build directory to rebuild incrementally.
@@ -207,7 +205,8 @@ install directory itself.
 For a quick one-off program with no library dependencies, you can skip CMake entirely:
 
 ```sh
-xcc -target=<platform.xn> file1.c file2.xc -o a.xe
+xcc -target=XCORE-AI-EXPLORER file1.c file2.xc -o a.xe   # a target supplied with the tools
+xcc my_board.xn file1.c file2.xc -o a.xe                 # your own XN file, passed as an input
 ```
 
 ## Key `xcc` flags worth knowing
@@ -217,7 +216,7 @@ xcc -target=<platform.xn> file1.c file2.xc -o a.xe
 | `-g` | Emit debug info (needed for `xgdb` source-level debugging). |
 | `-O0`…`-O3`, `-Os` | Optimization level (`-O0` is the default). |
 | `-report` | Prints a per-tile breakdown of stack, code, and data memory usage. Use this to check stack sizing rather than guessing — see [`xmos-c-programming`](../xmos-c-programming/SKILL.md) on why stack size is statically calculated on XCORE. |
-| `-target=<platform>` or a `.xn` file as an input | Selects the target hardware platform. Prefer passing an explicit `.xn` file as a build input over `-target=` for any project expected to live for a while, since it is more explicit and reproducible. |
+| [`-target=<platform>`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xcc-manual/xcc-manual.html#cmdoption-xcc-target) or a `.xn` file as an input | Prefer passing an explicit `.xn` file as a build input for long-lived projects so the build does not depend on the installed target definition. |
 | `-Wall`, `-Werror` | Standard warning controls. |
 | `-fxscope[=link]` | Enables xSCOPE and its target library without a `.xscope` config file; does not redirect text I/O (`ioMode="none"`) — see [`xmos-printing-logging`](../xmos-printing-logging/SKILL.md#configure-xscope-text-io). |
 | `-mcmodel=small\|large\|hybrid` | Selects the memory model (per source file); `small` (default) is most efficient but requires a tile's static data to fit in one contiguous 256KB region; switch to `hybrid`/`large` only if the linker reports a size/range error — see [`xmos-c-programming`](../xmos-c-programming/SKILL.md) for the full explanation. |
