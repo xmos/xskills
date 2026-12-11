@@ -1,8 +1,8 @@
 xskills change log
 ==================
 
-UNRELEASED
-----------
+1.0.3
+-----
 
   * ADDED:     Guidance on stale buffered output timestamps and scheduling
     the next port transfer.
@@ -26,7 +26,7 @@ UNRELEASED
     port input waits, timer cases in select and XTC 15.3.1 clock header order.
   * FIXED:     Clarified that a buffered timed input targets the timestamp of
     the last sample in the returned word.
-  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports. 
+  * FIXED:     Documented 16-bit buffered transfers on native 16-bit XS3 ports.
   * ADDED:     Guidance to reuse the existing build directory for iterative
     builds (#29).
   * ADDED:     Guidance to keep application changes out of dependency sources
