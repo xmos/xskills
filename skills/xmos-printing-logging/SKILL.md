@@ -27,18 +27,26 @@ void report_ready(void)
 ```
 
 For library diagnostics, define `DEBUG_UNIT` before including `<debug_print.h>` (or set it
-in the library's build flags). Configure the corresponding `DEBUG_PRINT_ENABLE_<unit>` /
-`DEBUG_PRINT_DISABLE_<unit>` macros through the application's debug configuration. Add
-`lib_logging` as a dependency using the project's build conventions. Keep required functional
-output separate from diagnostics that may be compiled out, and do not put side effects in
-logging arguments. `debug_printf()` supports only a subset of `printf` formatting; consult the
+in the library's build flags). Enable or disable units from the application with the
+`DEBUG_PRINT_ENABLE_<unit>` / `DEBUG_PRINT_DISABLE_<unit>` macros, set either in its compiler
+flags or in an optional `logging_conf.h` header in an application include directory:
+
+```c
+// logging_conf.h
+#define DEBUG_PRINT_ENABLE_MY_LIBRARY 1
+```
+
+`logging_conf.h` needs `lib_logging` 3.6.0 or later. Earlier versions read the same settings
+from `debug_conf.h`, which later versions still accept; keep an existing `debug_conf.h` unless
+asked to rename it. Add `lib_logging` as a dependency using the project's build conventions.
+Keep required functional output separate from diagnostics that may be compiled out, and do not
+put side effects in logging arguments. `debug_printf()` supports only a subset of `printf` formatting; consult the
 selected library version before using format specifiers, widths or padding.
 
 See the XTC guide's
 [reduced-overhead print functions](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/working-with-targets/intro.html#reduced-overhead-print-functions)
-and the [`lib_logging` documentation](https://github.com/xmos/lib_logging/blob/v3.3.2/doc/rst/lib_logging.rst)
-and [API header](https://github.com/xmos/lib_logging/blob/v3.3.2/lib_logging/api/debug_print.h)
-for the API and configuration contracts.
+and the [`lib_logging` guide](https://www.xmos.com/libraries/lib_logging) for the version the
+project uses, for the API and configuration contracts.
 
 ## Buffering and concurrent output
 
@@ -52,8 +60,8 @@ an external stop.
 Multiple `<print.h>` calls making up one message can interleave with output from other tasks.
 Do not rely on ordering between tasks or assume an arbitrarily long `debug_printf()` message is
 one indivisible write; consult the selected implementation's buffering limits. For background
-on message fragments, see
-[AN00239's printing discussion](https://github.com/xmos/lib_logging/blob/v3.3.2/examples/AN00239/doc/rst/AN00239.rst#printh).
+on message fragments, see **Notes** in the
+[`lib_logging` guide](https://www.xmos.com/libraries/lib_logging).
 
 ## Prefer xSCOPE for host text output
 
