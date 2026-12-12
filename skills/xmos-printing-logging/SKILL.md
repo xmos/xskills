@@ -26,27 +26,23 @@ void report_ready(void)
 }
 ```
 
-For library diagnostics, define `DEBUG_UNIT` before including `<debug_print.h>` (or set it
-in the library's build flags). Enable or disable units from the application with the
-`DEBUG_PRINT_ENABLE_<unit>` / `DEBUG_PRINT_DISABLE_<unit>` macros, set either in its compiler
-flags or in an optional `logging_conf.h` header in an application include directory:
+For library diagnostics, put the library's sources in a debug unit; the application then
+enables or disables each unit from its compiler flags or an optional `logging_conf.h` header.
+See **Debug units** and **Enabling printing** in the
+[`lib_logging` guide](https://www.xmos.com/libraries/lib_logging) for the macros, and use the
+guide for the version the project selects rather than guessing names.
 
-```c
-// logging_conf.h
-#define DEBUG_PRINT_ENABLE_MY_LIBRARY 1
-```
-
-`logging_conf.h` needs `lib_logging` 3.6.0 or later. Earlier versions read the same settings
-from `debug_conf.h`, which later versions still accept; keep an existing `debug_conf.h` unless
-asked to rename it. Add `lib_logging` as a dependency using the project's build conventions.
-Keep required functional output separate from diagnostics that may be compiled out, and do not
-put side effects in logging arguments. `debug_printf()` supports only a subset of `printf` formatting; consult the
-selected library version before using format specifiers, widths or padding.
+- `logging_conf.h` needs `lib_logging` 3.6.0 or later; an older version ignores it.
+- Keep an existing `debug_conf.h` (the earlier name, still accepted) unless asked to rename it.
+- Add `lib_logging` as a dependency using the project's build conventions.
+- Keep required functional output separate from diagnostics that may be compiled out, and do
+  not put side effects in logging arguments.
+- `debug_printf()` supports only a subset of `printf` formatting; check the guide before using
+  format specifiers, widths or padding.
 
 See the XTC guide's
 [reduced-overhead print functions](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/working-with-targets/intro.html#reduced-overhead-print-functions)
-and the [`lib_logging` guide](https://www.xmos.com/libraries/lib_logging) for the version the
-project uses, for the API and configuration contracts.
+for the `<print.h>` functions.
 
 ## Buffering and concurrent output
 
