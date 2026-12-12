@@ -250,7 +250,7 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-clock-domains`](./skills/xmos-clock-domains/SKILL.md) | Understanding XCORE.AI clock domains (System/Secondary PLL, reference/switch/tile clocks), changing frequencies via the XN file or PLL registers, or diagnosing timing measurements after a clock change. |
 | [`xmos-pin-mapping`](./skills/xmos-pin-mapping/SKILL.md) | Understanding selecting I/O pins and XCORE pacakges. |
 | [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) | Understanding timers, port-clocks, real-time concurrency, and combining multiple real-time tasks. |
-| [`xmos-embedded-c-practices`](./skills/xmos-embedded-c-practices/SKILL.md) | Writing or reviewing embedded C for correctness/safety: no malloc, stack sizing, no unbounded recursion, VPU copies/fills. |
+| [`xmos-embedded-c-practices`](./skills/xmos-embedded-c-practices/SKILL.md) | Writing or reviewing embedded C for correctness/safety: assertions, runtime validation, no malloc, stack sizing, no unbounded recursion, VPU copies/fills. |
 | [`xmos-numeric-programming`](./skills/xmos-numeric-programming/SKILL.md) | Writing or optimising numerical/DSP code: fixed-point vs floating point, `double` and 64-bit division in real-time loops, selecting `lib_xcore_math` operations. |
 | [`xmos-testing`](./skills/xmos-testing/SKILL.md) | Writing or reviewing tests: `lib_unity` C unit tests, `test_support` simulator (`Pyxsim`) and hardware (`Pyxrun`) runners and testbenches, on-demand test builds, choosing host/simulator/hardware, pass/fail criteria. |
 | [`xmos-project-structure`](./skills/xmos-project-structure/SKILL.md) | Setting up or navigating an XMOS sandbox/repo layout; setting up a Python venv for tooling. |

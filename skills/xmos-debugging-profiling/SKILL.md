@@ -78,6 +78,8 @@ the reported file/line and the hardware raised the named exception. The signal n
 `ET_*` exception types (see the table in [`xmos-xs3-architecture`](../xmos-xs3-architecture/SKILL.md)); the
 most common one to see this way is `ET_ECALL`, raised by any `__builtin_trap()` call — not just a
 failed `assert(...)`, but also `lib_xassert`'s `fail(...)` and `unreachable(...)`.
+For choosing and configuring checks, see
+[Assertions and runtime validation](../xmos-embedded-c-practices/SKILL.md#assertions-and-runtime-validation).
 
 If the exception occurs in board or hardware-initialisation code, check that the connected board
 matches the `APP_HW_TARGET`/`.xn` file the `.xe` was built for (see
