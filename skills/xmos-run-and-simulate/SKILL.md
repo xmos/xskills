@@ -1,6 +1,6 @@
 ---
 name: xmos-run-and-simulate
-description: Use when running a built .xe file on real XMOS hardware with xrun, running it in the xsim simulator, choosing between real hardware and simulation, listing connected xtag adapters, or asking why xsim is slower than real hardware. Covers xrun/xsim from XTC Tools 15.3.1.
+description: Use when running a built .xe file on real XMOS hardware with xrun, running it in the xsim simulator, launching applications from Python scripts or benchmarks with test_support (Pyxrun or Pyxsim), choosing between real hardware and simulation, listing connected xtag adapters, or asking why xsim is slower than real hardware. Covers xrun/xsim from XTC Tools 15.3.1.
 ---
 
 # Running and simulating XMOS applications
@@ -12,6 +12,14 @@ Requires the XTC Tools environment to be active — see
 Both `xrun` and `xsim` run a program without making it persist on the device — see
 [`xmos-flashing`](../xmos-flashing/SKILL.md) (`xflash`) for writing an application to non-volatile
 flash so it boots standalone, without a host or debug adapter attached.
+
+## Run applications from Python
+
+For new Python scripts and tests, including benchmarks and bring-up loops, use the `test_support`
+runners: `Pyxrun` on hardware and `Pyxsim.run()` in simulation. See the
+[shared runner guidance](../xmos-testing/SKILL.md#run-applications-from-pytest-with-the-shared-runners)
+for dependency pins, output checks and toolchain limitations. The CLI commands below are useful
+for interactive runs and diagnostics.
 
 ## `xrun`: running on real hardware
 
@@ -56,14 +64,10 @@ or other task-specific observation before treating the run as successful.
 
 - If you don't need host I/O at all, use plain `xrun a.xe` (no `--io`/`--xscope`) — it loads,
   starts the program, and returns immediately, leaving the device running.
-- If you do need I/O from a program you expect to run indefinitely, launch `xrun` in the
-  background/a separate async process rather than waiting on it synchronously, and stop it
-  explicitly (e.g. `Ctrl-C`, or killing the process) once you've captured what you need, rather
-  than waiting for it to exit on its own.
-- In automated Python/pytest tests, prefer `Pyxrun.run(..., until=...)` or `Pyxrun.Session` when the
-  project's pinned `test_support` revision includes `Pyxrun`. See
-  [shared runner guidance](../xmos-testing/SKILL.md#run-applications-from-pytest-with-the-shared-runners)
-  for output capture, deadlines and target recovery.
+- When using `xrun` directly, start it in a separate terminal or in the background and stop it
+  explicitly (for example with `Ctrl-C`) once you've captured the I/O you need.
+- In Python, use `Pyxrun.run(..., until=...)` or a `Pyxrun.Session` with a deadline to wait for
+  the expected output.
 
 Other useful `xrun` options: `--jtag-speed <n>` (JTAG clock divider, default 0, max 70; clock =
 25/(n+2) MHz), `--noreset` (don't reset devices before loading), `--attach` (attach to an already
