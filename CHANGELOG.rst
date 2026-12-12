@@ -5,7 +5,7 @@ UNRELEASED
 ----------
 
   * CHANGED:   Guide new Python tests and scripts to the shared runners in
-    ``test_support`` v3.0.0 and preserve existing dependency pins.
+    ``test_support`` and preserve existing dependency pins.
   * CHANGED:   Printing guidance covers the ``logging_conf.h`` configuration
     header and links to the published ``lib_logging`` guide.
   * ADDED:     Branding guidance for product and board names, case-sensitive

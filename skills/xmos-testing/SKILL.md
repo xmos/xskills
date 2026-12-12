@@ -39,11 +39,10 @@ only when the repository documents it as the intended entry point.
 
 ## Run applications from pytest with the shared runners
 
-Use `test_support` v3.0.0 or later for new Python test workflows. `Pyxsim.run()` and
-`Pyxrun.run()` run a built `.xe` in the simulator or on a board and can check its stdout with
-the same tester.
-For a new dependency, pin a release in `requirements.txt`, for example
-`test_support @ git+https://github.com/xmos/test_support.git@v3.0.0`.
+Use `Pyxsim.run()` and `Pyxrun.run()` from `test_support` for new Python test workflows.
+They run a built `.xe` in the simulator or on a board and can check its stdout with the same
+tester. For a new dependency, pin a [released tag](https://github.com/xmos/test_support/releases)
+that provides the runner you need.
 
 | Need | Use |
 |---|---|
@@ -80,9 +79,8 @@ For a new dependency, pin a release in `requirements.txt`, for example
   ([test_support #83](https://github.com/xmos/test_support/issues/83)). When migrating a bob CI leg
   to Pyxsim, keep it build-only until that issue is resolved.
 
-See the "Usage" and "Hardware Running" sections of the
-[`test_support` v3.0.0 guide](https://github.com/xmos/test_support/blob/v3.0.0/doc/rst/test_support.rst)
-for arguments, completion rules, logs and failure types. The
+In the pinned `test_support` revision, see the "Usage" and "Hardware Running" sections of
+`doc/rst/test_support.rst` for arguments, completion rules, logs and failure types. The
 [`lib_logging` migration](https://github.com/xmos/lib_logging/pull/102) shows a parametrised
 simulator test that checks each application against its `.expect` file.
 
@@ -100,16 +98,9 @@ conditions that rarely occur on real hardware, and check the application's respo
 - **Plugins** registered with the simulator receive a `clock(xsi)` callback each time it advances.
 
 When modelling shared or open-drain lines, read the guide's XSI port-sampling warning and use its
-resolved bus model rather than reasoning about pin state ad hoc. References, for the version the
-project uses:
-
-- [`test_support` v3.0.0 guide](https://github.com/xmos/test_support/blob/v3.0.0/doc/rst/test_support.rst)
-  — simulator and hardware runners, on-demand builds, simulator threads, pin access, bus model and
-  tracing.
-- [`examples/pyxsim`](https://github.com/xmos/test_support/tree/v3.0.0/examples/pyxsim) — a
-  testbench reacting to and driving port changes.
-- [`Pyxsim/pyxsim.py`](https://github.com/xmos/test_support/blob/v3.0.0/Pyxsim/pyxsim.py) — plugin
-  and simulator-thread scheduling, which the guide covers less fully.
+resolved bus model rather than reasoning about pin state ad hoc. In the same `test_support`
+revision, `examples/pyxsim/` shows a testbench reacting to and driving port changes, and
+`Pyxsim/pyxsim.py` shows plugin and simulator-thread scheduling.
 
 ## Choose where each test runs
 
