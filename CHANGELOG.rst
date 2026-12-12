@@ -4,6 +4,8 @@ xskills change log
 UNRELEASED
 ----------
 
+  * CHANGED:   Printing guidance covers the ``logging_conf.h`` configuration
+    header and links to the published ``lib_logging`` guide.
   * ADDED:     Branding guidance for product and board names, case-sensitive
     identifiers, and public documentation links.
   * ADDED:     A USB Audio porting skill that points to the custom-hardware
