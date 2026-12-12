@@ -79,24 +79,24 @@ library diagnostics, buffering and host-I/O transport guidance.
 
 ## Assertions and runtime validation
 
-Follow the project's existing assertion convention. Use standard `<assert.h>`
-where the project relies on `NDEBUG` or needs portable C without XMOS
-dependencies. Use [`lib_xassert`](https://www.xmos.com/libraries/lib_xassert)
-when an XMOS project needs per-unit controls or timing assertions. Use the
-explicit `xassert()` spelling if both headers are used.
+Follow the project's existing assertion convention. For new XMOS code, use
+[`lib_xassert`](https://www.xmos.com/libraries/lib_xassert). Its guide explains
+xassert units, `xassert()`, `unreachable()`, `fail()` and timing assertions,
+their build controls, and use alongside `<assert.h>`. Read it for the selected
+version rather than guessing macro names.
 
-| Check | Use |
-|---|---|
-| A condition known at compile time | `_Static_assert` in C11 or later. |
-| An internal invariant or caller contract | `assert()` or `xassert()` with a side-effect-free expression. |
-| A path that a correct program cannot reach | `unreachable()`. With ordinary `lib_xassert` assertions disabled, reaching it is still invalid: it becomes a compiler hint. |
-| An unrecoverable failure that must trap in every build | `lib_xassert`'s `fail()`, according to the product's failure policy. |
-| Malformed input, device errors or other expected runtime failures | Always-active validation and normal error handling. |
+Decide what kind of check each condition needs:
 
-Keep required work (such as initialisation, reads and state changes) outside
-assertion expressions: disabled checks do not evaluate them. For example,
-validate the length supplied by the caller and assert the internal pointer
-contract separately:
+- **Known at compile time:** use `_Static_assert` (C11 or later).
+- **Internal invariant or caller contract:** use an assertion.
+- **Malformed input, device errors and other expected runtime failures:** use
+  always-active validation and normal error handling. A build may disable
+  assertions.
+- **Required work** (initialisation, reads, state changes): keep it outside
+  assertion expressions, which are not evaluated when checks are disabled.
+
+For example, validate the length supplied by the caller and assert the internal
+pointer contract separately:
 
 ```c
 #define XASSERT_UNIT RX
@@ -114,11 +114,8 @@ int accept_length(unsigned length, unsigned capacity, unsigned *accepted)
 }
 ```
 
-For `lib_xassert` 5.1.0, `-DXASSERT_DISABLE_ASSERTIONS_RX=1` disables ordinary
-checks for this unit; `NDEBUG` does not. Ordinary and timing assertions have
-independent controls. See **Controlling assertions** in the library guide for
-the selected version. Choose release settings deliberately and check the cost
-of retained checks and diagnostics on time- or memory-constrained builds.
+Choose release settings deliberately, and check the cost of retained checks
+and their messages on time- or memory-constrained builds.
 
 <!-- xmos/xskills#49: Link to Debug and release configurations in the XMOS
 Software Ecosystem Guide (XM-015684-PC) once it is published. -->
