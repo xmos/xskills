@@ -19,6 +19,8 @@ do not migrate established tests unnecessarily. For new tests:
   assertions (`TEST_ASSERT_*`), optionally using its fixture extras (`TEST_GROUP`/`RUN_TEST_CASE`).
   Its `LIB_UNITY_AUTO_TEST_RUNNER` option generates a runner per build configuration (one `test_*`
   source per configuration; requires Ruby).
+  Use `TEST_ASSERT_*` for test verdicts so they are independent of
+  [application assertion settings](../xmos-embedded-c-practices/SKILL.md#assertions-and-runtime-validation).
 - **[`test_support`](https://github.com/xmos/test_support)** — Python/pytest infrastructure for
   simulation and hardware execution. `Pyxsim` runs `xsim` from pytest, drives and samples simulated
   ports through simulator threads (`Pyxsim.SimThread`), compares output against expected lines or

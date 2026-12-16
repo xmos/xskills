@@ -17,6 +17,8 @@ UNRELEASED
     workflow in the USB Audio User Guide (#2).
   * ADDED:     A performance optimisation skill for finding bottlenecks and
     measuring improvements on XCORE.AI.
+  * ADDED:     Guidance on assertions, runtime validation and release
+    configuration in embedded C (#34).
 
 1.0.3
 -----

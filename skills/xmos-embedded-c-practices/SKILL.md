@@ -1,6 +1,6 @@
 ---
 name: xmos-embedded-c-practices
-description: Use when writing or reviewing embedded C for XMOS/XCORE for general correctness and safety -- avoiding dynamic allocation, sizing stacks, avoiding unbounded recursion, event-driven waiting, VPU-based memory copies/fills, choosing lightweight printing/logging and real-time hygiene. Numeric/DSP choices are in xmos-numeric-programming. Complements xmos-c-programming for lib_xcore-specific APIs.
+description: Use when writing or reviewing embedded C for XMOS/XCORE for general correctness and safety -- assertions and runtime validation (lib_xassert, assert.h, NDEBUG), avoiding dynamic allocation, sizing stacks, avoiding unbounded recursion, event-driven waiting, VPU-based memory copies/fills, choosing lightweight printing/logging and real-time hygiene. Numeric/DSP choices are in xmos-numeric-programming. Complements xmos-c-programming for lib_xcore-specific APIs.
 ---
 
 # Embedded C practices for XMOS
@@ -76,6 +76,53 @@ values. Measure the actual workload rather than assuming a universal speedup; se
 
 Use [`xmos-printing-logging`](../xmos-printing-logging/SKILL.md) for printing API selection,
 library diagnostics, buffering and host-I/O transport guidance.
+
+## Assertions and runtime validation
+
+Follow the project's existing assertion convention. For new XMOS code, use
+[`lib_xassert`](https://www.xmos.com/libraries/lib_xassert). Its guide explains
+xassert units, `xassert()`, `unreachable()`, `fail()` and timing assertions,
+their build controls, and use alongside `<assert.h>`. Read it for the selected
+version rather than guessing macro names.
+
+Decide what kind of check each condition needs:
+
+- **Known at compile time:** use `_Static_assert` (C11 or later).
+- **Internal invariant or caller contract:** use an assertion.
+- **Malformed input, device errors and other expected runtime failures:** use
+  always-active validation and normal error handling. A build may disable
+  assertions.
+- **Required work** (initialisation, reads, state changes): keep it outside
+  assertion expressions, which are not evaluated when checks are disabled.
+
+For example, validate the length supplied by the caller and assert the internal
+pointer contract separately:
+
+```c
+#define XASSERT_UNIT RX
+#include <stddef.h>
+#include <xassert.h>
+
+int accept_length(unsigned length, unsigned capacity, unsigned *accepted)
+{
+    if (length > capacity) {
+        return -1;
+    }
+    xassert(accepted != NULL);  // Internal callers must supply an output pointer.
+    *accepted = length;
+    return 0;
+}
+```
+
+Choose release settings deliberately, and check the cost of retained checks
+and their messages on time- or memory-constrained builds.
+
+<!-- xmos/xskills#49: Link to Debug and release configurations in the XMOS
+Software Ecosystem Guide (XM-015684-PC) once it is published. -->
+
+For traps and test verdicts, see
+[`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md) and
+[`xmos-testing`](../xmos-testing/SKILL.md).
 
 ## General real-time hygiene
 
