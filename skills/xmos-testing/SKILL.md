@@ -1,6 +1,6 @@
 ---
 name: xmos-testing
-description: Use when writing, extending or reviewing tests for XMOS software -- C unit tests with lib_unity, Python/pytest simulator (Pyxsim) and hardware (Pyxrun) runners and testbenches with test_support, launching xrun/xsim or on-demand CMake builds from a Python test, choosing between host, simulator and hardware testing, defining pass/fail criteria for concurrent or indefinitely-running code, or testing timing and numerical behaviour.
+description: Use when writing, extending or reviewing tests for XMOS software -- C unit tests with lib_unity, Python/pytest simulator (Pyxsim) and hardware (Pyxrun) runners and testbenches with test_support, diagnosing Pyxsim import errors or simulator timeouts, launching xrun/xsim or on-demand CMake builds from a Python test, choosing between host, simulator and hardware testing, defining pass/fail criteria for concurrent or indefinitely-running code, or testing timing and numerical behaviour.
 ---
 
 # Writing tests for XMOS software
@@ -39,9 +39,10 @@ only when the repository documents it as the intended entry point.
 
 ## Run applications from pytest with the shared runners
 
-When the project's pinned `test_support` revision includes `Pyxrun` and `Pyxsim.run()`, one
-package runs a built `.xe` in the simulator or on a board and checks its stdout with the same
-tester:
+Use `Pyxsim.run()` and `Pyxrun.run()` from `test_support` for new Python test workflows.
+They run a built `.xe` in the simulator or on a board and can check its stdout with the same
+tester. For a new dependency, pin a [released tag](https://github.com/xmos/test_support/releases)
+that provides the runner you need.
 
 | Need | Use |
 |---|---|
@@ -68,14 +69,34 @@ tester:
   already-configured build directory; pass `adapter_id` from a board reservation the test holds.
 - Activate the XTC Tools environment before importing `Pyxsim` or `Pyxrun` (imports load XSI
   eagerly).
-- Check the pinned `test_support` version or commit in `requirements.txt` first. If it predates
-  these APIs, follow the repository's existing runner and do not bump the pin unless asked.
-  Existing `Pyxsim.run_on_simulator()` (build-and-run) calls are not deprecated; only
+- Check the pinned `test_support` version or commit first. If it predates the shared runners,
+  follow the existing test workflow and propose an upgrade when the new work would benefit.
+  Get approval before changing an existing pin. When reviewing a custom `xrun` or `xsim`
+  wrapper, point out the shared runner as a migration option.
+- Existing `Pyxsim.run_on_simulator()` (build-and-run) calls are still supported.
   `Pyxsim.run_on_simulator_()` is deprecated in favour of `Pyxsim.run()`.
 
-See the "Usage" and "Hardware Running" sections of the
-[`test_support` guide](https://github.com/xmos/test_support/blob/develop/doc/rst/test_support.rst)
-for arguments, completion rules, logs and failure types.
+In the pinned `test_support` revision, see the "Usage" and "Hardware Running" sections of
+`doc/rst/test_support.rst` for arguments, completion rules, logs and failure types. The
+[`lib_logging` migration](https://github.com/xmos/lib_logging/pull/102) shows a parametrised
+simulator test that checks each application against its `.expect` file.
+
+## Troubleshoot Pyxsim
+
+1. **Tools missing or from the wrong installation.** In the shell running pytest, check that
+   `XMOS_TOOL_PATH` points to the intended installation and that `xsim` resolves to its
+   executable. If either check fails, [activate those tools](../xmos-environment-setup/SKILL.md)
+   in that shell.
+2. **Import fails.** Run `python -c "import Pyxsim"` with the test virtual environment. If
+   Python cannot find `Pyxsim`, check the project's `test_support` installation. For an XSI
+   loader error, check that the library named in the error exists and that `XCC_EXEC_PREFIX`
+   and `XMOS_TOOL_PATH`, when set, refer to the same tool installation.
+3. **Import succeeds, but simulation times out.** Run one known-good, finite application
+   through `Pyxsim.run()` with a short timeout on the same toolchain. If that passes, check
+   the failing test's termination condition and what events its simulator threads are waiting
+   for. On the bob toolchain (VX tools without `xcc`), simulations can hang even after XSI
+   loads; keep the bob CI leg build-only when migrating to Pyxsim
+   ([test_support #83](https://github.com/xmos/test_support/issues/83)).
 
 ## Python testbenches for hardware interfaces
 
@@ -90,17 +111,13 @@ conditions that rarely occur on real hardware, and check the application's respo
   sample pins through `self.xsi`, rather than advancing the simulator themselves.
 - **Plugins** registered with the simulator receive a `clock(xsi)` callback each time it advances.
 
-When modelling shared or open-drain lines, read the guide's XSI port-sampling warning and use its
-resolved bus model rather than reasoning about pin state ad hoc. References, for the version the
-project uses:
+In the pinned [`test_support`](https://github.com/xmos/test_support) revision, start with
+`examples/pyxsim/example_pyxsim.py`: `ExampleSimThread.run()` waits for a port transition,
+samples another port and drives its new value. For your own test, add a check for the expected
+response within a defined bound. See `Pyxsim/pyxsim.py` for plugin and simulator-thread scheduling.
 
-- [`test_support` guide](https://github.com/xmos/test_support/blob/develop/doc/rst/test_support.rst)
-  — simulator and hardware runners, on-demand builds, simulator threads, pin access, bus model and
-  tracing.
-- [`examples/pyxsim`](https://github.com/xmos/test_support/tree/develop/examples/pyxsim) — a
-  testbench reacting to and driving port changes.
-- [`Pyxsim/pyxsim.py`](https://github.com/xmos/test_support/blob/develop/Pyxsim/pyxsim.py) — plugin
-  and simulator-thread scheduling, which the guide covers less fully.
+When modelling shared or open-drain lines, read the guide's XSI port-sampling warning and use its
+resolved bus model.
 
 ## Choose where each test runs
 

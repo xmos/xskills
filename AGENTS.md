@@ -92,6 +92,10 @@ functionality. Use
 and verify candidates. Prefer supported implementations for new development;
 only recommend a successor when confirmed.
 
+For new Python-driven runs of XMOS applications, use the shared `test_support`
+runners: `Pyxsim` for simulation and `Pyxrun` for hardware. See
+[running applications from Python](./skills/xmos-run-and-simulate/SKILL.md#run-applications-from-python).
+
 When working on an application, use the existing library APIs and put new
 application behaviour in the application. If a dependency needs a fix or a new
 feature, raise it separately unless the task includes changing that dependency.
