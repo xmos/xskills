@@ -4,11 +4,6 @@ xskills change log
 UNRELEASED
 ----------
 
-  * CHANGED:   Guide new Python tests and scripts to the shared runners in
-    ``test_support`` and preserve existing dependency pins. Add Pyxsim
-    troubleshooting for tool activation, XSI loading and simulator timeouts.
-  * CHANGED:   Printing guidance covers the ``logging_conf.h`` configuration
-    header and links to the published ``lib_logging`` guide.
   * ADDED:     Numeric guidance on choosing bit-exact or tolerance-based DSP
     checks and validating recursive filters.
   * ADDED:     Branding guidance for product and board names, case-sensitive
@@ -19,6 +14,11 @@ UNRELEASED
     measuring improvements on XCORE.AI.
   * ADDED:     Guidance on assertions, runtime validation and release
     configuration in embedded C (#34).
+  * CHANGED:   Guide new Python tests and scripts to the shared runners in
+    ``test_support`` and preserve existing dependency pins. Add Pyxsim
+    troubleshooting for tool activation, XSI loading and simulator timeouts.
+  * CHANGED:   Printing guidance covers the ``logging_conf.h`` configuration
+    header and links to the published ``lib_logging`` guide.
 
 1.0.3
 -----
