@@ -8,8 +8,8 @@ UNRELEASED
     checks and validating recursive filters.
   * ADDED:     Branding guidance for product and board names, case-sensitive
     identifiers, and public documentation links.
-  * ADDED:     A USB Audio porting skill that points to the custom-hardware
-    workflow in the USB Audio User Guide (#2).
+  * ADDED:     A USB Audio porting skill for choosing a starting application
+    and bringing up custom hardware (#2).
   * ADDED:     A performance optimisation skill for finding bottlenecks and
     measuring improvements on XCORE.AI.
   * ADDED:     Guidance on assertions, runtime validation and release
