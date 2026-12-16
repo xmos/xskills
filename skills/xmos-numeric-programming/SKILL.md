@@ -32,10 +32,11 @@ performance-critical paths and note that choice inline.**
 
 ## Using `lib_xcore_math`
 
-**Investigate `lib_xcore_math` before implementing equivalent math.** Use the version
-selected by the project and consult that version's documentation and headers for
-available operations, types and constraints. For a new dependency, select a compatible
-official release; do not upgrade an existing dependency merely to match a skill example.
+**Investigate [`lib_xcore_math`](https://www.xmos.com/documentation/XM-015059-UG/html/)
+before implementing equivalent math.** Use the version selected by the project and consult
+its documentation and headers for available operations, types and constraints. For a new
+dependency, select a compatible official release; do not upgrade an existing dependency
+merely to match a skill example.
 See [capability discovery](../xmos-capability-discovery/SKILL.md) for finding official
 sources. Do not guess API names or treat library operations as drop-in `libm`
 replacements. Verify numeric representations rather than assuming a floating-point
@@ -47,6 +48,17 @@ For VPU-based copy and fill operations, see
 
 ## Verify, then optimise
 
-Check numerical correctness against the required precision and error bounds before profiling and
-optimising; measure the actual workload rather than assuming a speedup (see
-[`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md)).
+Agree on the reference and pass criteria before changing the kernel.
+
+| Requirement | What to verify |
+|---|---|
+| Bit-exact compatibility with the existing implementation | Compare output with the original sample for sample. Include rounding and saturation edge cases. |
+| Accuracy within a tolerance | Compare with a trusted reference using a stated limit, such as maximum sample error or minimum signal-to-noise ratio. |
+| Bit-exact agreement between host and target | Compare host and target output directly, even if both pass the accuracy check. |
+
+For recursive filters, measure error at the **filter output** over a long input sequence.
+Test the quietest required signal level with the highest-gain supported coefficients:
+feedback can amplify rounding errors.
+
+Once correctness is verified, measure performance on the actual workload. See
+[`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md).
