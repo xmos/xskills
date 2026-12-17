@@ -47,6 +47,7 @@ Skills
 * `xmos-run-and-simulate <skills/xmos-run-and-simulate/SKILL.md>`_: Run applications using ``xrun`` or ``xsim``.
 * `xmos-skill-authoring <skills/xmos-skill-authoring/SKILL.md>`_: Create and maintain skills in this repository.
 * `xmos-testing <skills/xmos-testing/SKILL.md>`_: Write C unit, simulator and hardware tests with ``lib_unity`` and ``test_support``.
+* `xmos-timing-analysis <skills/xmos-timing-analysis/SKILL.md>`_: Check worst-case execution time with the XMOS Timing Analyser (XTA), if the toolchain includes it.
 * `xmos-toolchain-paths <skills/xmos-toolchain-paths/SKILL.md>`_: Locate toolchain headers, libraries, and targets.
 * `xmos-usb-audio-porting <skills/xmos-usb-audio-porting/SKILL.md>`_: Port USB Audio to custom boards using the reference applications and guides.
 * `xmos-vscode-extension <skills/xmos-vscode-extension/SKILL.md>`_: Configure XMOS development in VS Code.
