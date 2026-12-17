@@ -1,8 +1,8 @@
 xskills change log
 ==================
 
-UNRELEASED
-----------
+1.0.4
+-----
 
   * ADDED:     Numeric guidance on choosing bit-exact or tolerance-based DSP
     checks and validating recursive filters.
