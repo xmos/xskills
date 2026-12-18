@@ -1,6 +1,13 @@
 xskills change log
 ==================
 
+UNRELEASED
+----------
+
+  * ADDED:     A timing analysis skill for the XMOS Timing Analyser (XTA):
+    checking whether the toolchain includes it, annotating C and XC code,
+    checking timing at link time and reading the results.
+
 1.0.4
 -----
 
