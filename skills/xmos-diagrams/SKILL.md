@@ -34,10 +34,13 @@ the project's existing diagram conventions, then use the defaults below.
   code. Explain any dashed lines, such as optional connections.
 - For a new XMOS-styled figure, green `#00c850`, blue `#2b9cff` and charcoal
   `#222222` are practical approximations of colours in the
-  [XMOS brand case study](https://commplicated.design/case/xmos). Use green
-  for task blocks, blue for connections, and dark text on green. Use labels
-  and line styles as well as colour so the meaning survives grayscale and
-  printing. For product and board spelling, see
+   [XMOS brand case study](https://commplicated.design/case/xmos). Use dark
+   text on bright green task blocks. On a light canvas, use charcoal for
+   connectors, labels and outlines around green blocks. On a charcoal canvas,
+   use blue for connections and light text for labels. A thin blue-to-green
+   accent rule can be decorative; use labels and line styles to carry meaning
+   through grayscale and printing.
+  For product and board spelling, see
   [XMOS branding](../xmos-branding/SKILL.md).
 - Align related blocks to a grid, leave room for arrowheads, and keep labels
   horizontal. Use the caption for context so the diagram itself can stay brief.
@@ -51,8 +54,9 @@ survives the project's HTML and print renderers. Keep the SVG source even if a
 published format needs a raster export. Use PNG for screenshots rather than
 tracing the interface; label mock-ups and simulated results in the caption.
 
-The [USB control tasks example](assets/usb-control-tasks.svg) shows two rounded
-task boxes within a labelled tile boundary, joined by a bidirectional connector.
+The [sample-processing pipeline](assets/sample-processing-pipeline.svg) shows
+two rounded task boxes inside a labelled tile boundary, joined by a channel.
+It uses the charcoal canvas and blue-to-green accent.
 
 Use the project's figure convention, for example `doc/img/` with a reStructuredText
 `figure` directive, descriptive alt text and a caption. Render the SVG, then open
