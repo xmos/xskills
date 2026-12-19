@@ -1,6 +1,6 @@
 ---
 name: xmos-capability-discovery
-description: Use when finding, selecting or recommending existing XMOS software for a requested capability before implementing new functionality; checking whether a library, reference application or example fits project requirements; or identifying a documented replacement for an existing implementation.
+description: Use when finding, selecting or recommending existing XMOS software for a requested capability before implementing new functionality; when new application or library code needs a standard peripheral or protocol; checking whether a library, reference application or example fits project requirements; or identifying a documented replacement for an existing implementation.
 ---
 
 # Discover existing XMOS software
@@ -15,6 +15,13 @@ Read the project's documentation and build configuration. Identify the requested
 capability, relevant hardware and performance constraints, dependency versions,
 toolchain and integration requirements. Distinguish new development from maintenance;
 preserve existing APIs and compatibility unless migration is requested.
+
+Apply discovery to the building blocks of new code, including libraries. For a
+standard peripheral or protocol, use an XMOS library if it meets the project's
+requirements. If no suitable library can be verified, report what you checked
+and any access gaps, then continue within the scope of the user's task. For a
+custom implementation, record in its README why a library was not selected,
+including any verified limitation that ruled out a candidate.
 
 ## 2. Discover candidates through accessible sources
 

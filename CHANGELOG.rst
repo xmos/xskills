@@ -7,6 +7,9 @@ UNRELEASED
   * ADDED:     A timing analysis skill for the XMOS Timing Analyser (XTA):
     checking whether the toolchain includes it, annotating C and XC code,
     checking timing at link time and reading the results.
+  * CHANGED:   Capability discovery applies to the building blocks of new
+    code, including libraries: reuse suitable XMOS libraries for standard
+    peripherals and protocols.
 
 1.0.4
 -----
