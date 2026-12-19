@@ -1,6 +1,6 @@
 ---
 name: xmos-multi-tile-architecture
-description: Use when structuring a multi-tile XMOS application -- placing task entry-points on specific tiles (tile[N]), passing chanends between tiles, choosing/writing a top-level multi-tile XC file, accessing I/O owned by another tile, choosing regular or streaming channels between tiles, or understanding why C alone cannot express tile placement. Covers XTC Tools 15.3.1.
+description: Use when structuring a multi-tile XMOS application -- placing task entry points on tile[N], writing the top-level XC file, accessing another tile's I/O, choosing regular or streaming channels, or handing off blocks through double buffers. Covers XTC Tools 15.3.1.
 ---
 
 # Multi-tile application structure
@@ -136,6 +136,40 @@ channels, or use an explicitly supported remote-memory mechanism (see the memory
 See [`xmos-c-programming`](../xmos-c-programming/SKILL.md) for the APIs and the
 [architecture manual](https://www.xmos.com/documentation/XM-014007-PS/html/doc/rst/xs3-arch-inst.html)
 for interconnect routing.
+
+## Double-buffered handoff
+
+If writing a block directly to a cross-tile channel makes a producer wait for
+the receiver, consider a sender task on the producer's tile. The producer
+fills two tile-local buffers in turn and sends the ready buffer's index over a
+regular channel. The sender reads that buffer and streams its **contents**
+to the other tile while the producer fills the alternate buffer.
+
+Keep the handoff synchronous: the sender accepts the next index only after
+it has finished reading the previous buffer. Once a handoff returns, the
+producer may reuse the **previous** buffer. The buffer just handed over may
+still be in use. If the sender is still busy when the producer is ready to
+hand off the next block, the producer waits. The extra buffer overlaps stages
+but does not increase the receiver's sustained throughput.
+
+Budget both buffers and the sender's hardware thread on the producer's tile.
+Compare time spent waiting and end-to-end latency with direct streaming. The
+[two-tile example](references/double-buffered-handoff/handoff.c) uses XTC Tools
+15.3.1 and sends four blocks of known data. See its [XC placement file](references/double-buffered-handoff/main.xc).
+
+From the example's directory, with the XTC Tools environment active:
+
+```sh
+xcc -O3 -target=XK-EVK-XU316 main.xc handoff.c -o handoff.xe
+xsim --max-cycles 10000000 handoff.xe
+```
+
+Expect `Received 4 blocks`. The example uses compiler memory barriers at the
+handoff because the XTC Tools 15.3.1 `chan_*` inline assembly does not declare
+a memory clobber. With `-O3`, a store before a channel handoff can be
+eliminated if the compiler sees it overwritten after the handoff. The
+channel provides the rendezvous; the barriers keep shared-buffer accesses on
+the correct side of it.
 
 ## Accessing I/O on another tile
 

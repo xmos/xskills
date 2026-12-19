@@ -4,6 +4,9 @@ xskills change log
 UNRELEASED
 ----------
 
+  * ADDED:     A two-tile double-buffered handoff example with buffer ownership
+    and backpressure guidance.
+
   * ADDED:     A timing analysis skill for the XMOS Timing Analyser (XTA):
     checking whether the toolchain includes it, annotating C and XC code,
     checking timing at link time and reading the results.
