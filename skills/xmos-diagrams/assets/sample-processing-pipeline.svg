@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="296" viewBox="0 0 800 296"
+     font-family="Helvetica, Arial, sans-serif">
+  <title>Sample processing pipeline</title>
+  <desc>On tile 0, a capture task sends blocks of samples to a processing task over the c_samples channel.</desc>
+  <defs>
+    <linearGradient id="accent">
+      <stop stop-color="#2b9cff"/>
+      <stop offset="1" stop-color="#00c850"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2b9cff"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="296" rx="18" fill="#222222"/>
+  <rect x="28" y="20" width="744" height="4" rx="2" fill="url(#accent)"/>
+  <text x="28" y="60" font-size="27" font-weight="bold" fill="#fff">Sample processing pipeline</text>
+  <text x="772" y="57" text-anchor="end" font-size="14" font-weight="bold"
+        letter-spacing="1.5" fill="#00c850">TASK ARCHITECTURE</text>
+
+  <rect x="28" y="85" width="744" height="183" rx="10" fill="#25272a" stroke="#646d71"/>
+  <text x="48" y="115" font-size="17" font-weight="bold" fill="#d1d3d4">Tile 0</text>
+  <path d="M48 129 H752" stroke="#454b4e"/>
+
+  <g fill="#18372a" stroke="#00c850">
+    <rect x="48" y="151" width="222" height="94" rx="12"/>
+    <rect x="530" y="151" width="222" height="94" rx="12"/>
+  </g>
+  <g text-anchor="middle" font-size="21" font-weight="bold" fill="#8ff7ba">
+    <text x="159" y="192">Capture task</text>
+    <text x="641" y="192">Processing task</text>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#d1d3d4">
+    <text x="159" y="218">Read input samples</text>
+    <text x="641" y="218">Filter samples</text>
+    <text x="400" y="228">Blocks of samples</text>
+  </g>
+  <text x="400" y="181" text-anchor="middle" font-family="monospace"
+        font-size="17" fill="#bcdfff">c_samples</text>
+  <path d="M282 199 H518" stroke="#2b9cff" stroke-width="2.5"
+        marker-end="url(#arrow)"/>
+</svg>
