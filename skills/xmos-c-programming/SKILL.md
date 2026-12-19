@@ -245,13 +245,28 @@ for the analysis and manual-bound mechanisms.
   runtime-sized frames can prevent automatic bounds. Heap policy is a separate issue;
   see [`xmos-embedded-c-practices`](../xmos-embedded-c-practices/SKILL.md).
 - **No unbounded/indirect recursion** — the compiler cannot bound stack usage for it.
-- **Function pointers must be annotated** if used for indirect calls: mark both the pointer type and
-  every candidate target function with `__attribute__((fptrgroup("name")))` so the compiler can
-  account for the worst case in the group. Suppress related warnings only deliberately, with
-  `-Wno-xcore-fptrgroup`, not by default.
 - In rare cases requiring manual control, stack size can be set explicitly via an assembler symbol
   (`.set myfunc.nstackwords, <expr>`, supporting `+`, `*`, `$M` (max), `$A` (align-up) operators) —
   prefer letting the compiler calculate this automatically wherever possible.
+
+### Function pointer groups
+
+For automatic sizing of an indirect call, put `__attribute__((fptrgroup("name")))` on
+the pointer declaration used at the call (a variable, struct member or parameter) and on
+every function that can be called through it. XTC Tools 15.3.1 does not accept this
+attribute on a typedef. The stack analysis uses the largest requirement among the
+functions annotated as members of the group.
+
+`-Werror=xcore-fptrgroup` catches calls through unannotated pointers; it does not check
+whether all possible target functions are in the group. Keep this warning enabled when
+relying on computed bounds. A missing target can silently underestimate the stack.
+Audit assignments, callback registrations and dispatch tables for each supported build
+configuration before removing a manual stack bound.
+
+Use `__attribute__((fptrgroup("name", 1)))` on the pointer declaration to enable
+runtime membership checking, and exercise the callback paths in tests. This checks
+the targets actually called; keep the assignment audit for paths the tests do not
+exercise. See [Function pointers in the XTC Programming Guide](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/prog-ref/cheat.html#function-pointers).
 
 ## Memory models
 

@@ -30,11 +30,10 @@ description: Use when bringing a third-party C library or SDK to XCORE, cross-co
   Include the same public declaration in the caller and the implementation. Check
   [`xmos-c-programming`](../xmos-c-programming/SKILL.md) if either is XC.
 - Check the actual call graph of each target task for callback tables, recursion, and assembly
-  that affects the stack. For an indirect call, use XTC's `fptrgroup` on the pointer type and
-  all possible targets where applicable; see
-  [stack calculation](../xmos-c-programming/SKILL.md#stack-size-is-statically-calculated--implications-for-how-you-write-c).
-  Include targets enabled by the selected configuration. If a manual stack bound is necessary,
-  document what it covers and verify it for that build.
+  that affects the stack. Annotate callback pointer declarations and target functions, then
+  audit group membership for the callbacks enabled by the selected configuration. See
+  [function pointer groups](../xmos-c-programming/SKILL.md#function-pointer-groups).
+  If a manual stack bound is necessary, document what it covers and verify it for that build.
 - Compare the [per-tile resource reports](../xmos-build-system/SKILL.md#budget-memory-per-tile)
   before and after integration. Verify upstream self-tests or known-answer tests natively
   where possible, then repeat representative calls on XCORE to exercise the target ABI,
