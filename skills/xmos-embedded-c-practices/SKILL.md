@@ -27,6 +27,15 @@ particular issue with dynamic memory allocation is fragmentation of the
 heap, which is non-deterministic in the context of multiple hardware
 threads allocating from a single pool.
 
+## Budget memory per tile
+
+Use the build's `-report` output to compare each tile's code, data and stack use
+against its available memory. Compare the same target and build configuration before
+and after a change. Charge static pools and buffers to the tile that holds them;
+spare memory on another tile does not count. A pool that fits at link time may still
+run out at peak load: measure its high-water mark or check for allocation failures
+under realistic load.
+
 ## Bounded stacks: avoid unbounded/indirect recursion
 
 Recursion whose depth the compiler cannot bound at compile time defeats static stack-size
@@ -40,11 +49,9 @@ asserted bounds; see [`xmos-c-programming`](../xmos-c-programming/SKILL.md).
 
 ## Function pointers
 
-Indirect calls through function pointers also defeat static stack-size calculation unless
-annotated. If used, mark both the pointer type and every possible target function with
-`__attribute__((fptrgroup("name")))` — see
-[`xmos-c-programming`](../xmos-c-programming/SKILL.md) for detail. Prefer avoiding indirect calls
-where a direct call is possible.
+Prefer a direct call where possible. For an indirect call, annotate the pointer declaration and
+all possible target functions. See [function pointer groups](../xmos-c-programming/SKILL.md#function-pointer-groups)
+for the required annotations and how to verify group membership before relying on a calculated stack.
 
 ## Prefer event-driven waiting over polling
 

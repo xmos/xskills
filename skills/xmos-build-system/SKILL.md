@@ -107,6 +107,9 @@ The pinned release must support XCommon CMake, i.e. contain `<lib>/lib_build_inf
 releases fetch successfully but configuration then fails with `include could not find requested
 file: .../lib_build_info.cmake` (for example `lib_i2c` 6.1.1 and `lib_i2s` 5.0.0).
 
+For fork URLs and branch, tag or commit syntax, see XCommon CMake's
+[Dependency Format](https://www.xmos.com/documentation/XM-015090-PC/html/doc/api_reference/dependency_format.html).
+
 ### Multiple applications: share one `deps.cmake`
 
 Applications built in the same sandbox share its dependency checkouts, so they must all use the
@@ -194,6 +197,16 @@ for the project's XCommon CMake version to establish dependency search locations
 checkout behaviour and overrides. Before editing a dependency, inspect the configure
 output and generated `manifest.txt` to identify the sources actually used, and check
 that checkout's status so local changes are not overwritten.
+
+XTC 15.3.1's XCommon CMake fetches a dependency only if its expected directory is
+missing. A clean **build directory** can still reuse an existing sibling checkout.
+When changing a pin or validating a public build, configure and build in a fresh
+sandbox without pre-existing dependency checkouts or ad hoc local overrides.
+Retain overrides set by the project's build files for its dependency layout,
+such as the nested modules above. Check the full manifest for the actual remotes
+and commits, including transitive dependencies, and verify
+that they are accessible to the intended builders. Access via an engineer's SSH
+account alone does not establish that a dependency is public.
 
 A worked example using XCommon CMake ships with the tools under
 `<XMOS_TOOL_PATH>/examples/ExampleXCommonCMake` (see its own `README` for exact steps). Copy it to a

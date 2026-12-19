@@ -1,16 +1,15 @@
 ---
 name: xmos-pin-mapping
-description: Use when designing the system around an XCORE, in particular working out which IO pins to use for different interfaces, and which package to select.
+description: Use when choosing XCORE I/O pins or a package, or wiring a peripheral to a development board header. Covers mapping signals such as SPI to XCORE ports, checking port overlap and I/O voltage, and consulting the package pinout and board documentation.
 ---
 
 # Pin mapping on XMOS XCORE devices
 
-This skill is for how to select which GPIO to use for a system
-design and the trade-offs made. Use it when the design uses GPIO and the
-prompt does not specify which GPIO to use. The skill can also be used to
-verify the correct use GPIO that has been specified. When designing GPIO
-use, always verify that the GPIO is fit for purpose, there may be physical
-aspects that are outside the scope of this skill.
+Use this skill to select GPIO or verify a proposed mapping. For an existing board, start with
+the board guide and schematic for the exact revision. Trace each connector pin to an XCORE
+signal and tile, check its voltage and any shared onboard function, then check the port map
+and the application's XN aliases. Package pin numbers and board header pin numbers are
+different, and an XN alias does not verify the physical wiring.
 
 ## Pins, ports, the Portmap, and the XN file
 

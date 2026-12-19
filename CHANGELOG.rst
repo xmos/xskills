@@ -12,6 +12,13 @@ UNRELEASED
   * CHANGED:   Capability discovery applies to the building blocks of new
     code, including libraries: reuse suitable XMOS libraries for standard
     peripherals and protocols.
+  * ADDED:     Task-based skill routing, XC integration guidance, and a skill
+    for porting third-party C.
+  * ADDED:     Guidance on verifying dependency checkout provenance, budgeting
+    memory per tile, capturing target data, bounding diagnostic strings, and
+    separating host tests from board-dependent checks.
+  * FIXED:     Stack-sizing guidance explains where to put ``fptrgroup``
+    annotations and how to check callback membership.
 
 1.0.4
 -----
