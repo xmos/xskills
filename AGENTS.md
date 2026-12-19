@@ -86,6 +86,20 @@ relevant instructions. Read their `SKILL.md` files and required supporting
 references before applying them. Load only guidance relevant to the task, not
 every available skill.
 
+### Load guidance at the point of use
+
+Check again when the task moves from editing to building, running, flashing or
+debugging. A skill loaded for an earlier step does not cover the whole workflow.
+
+| Before you... | Consult |
+|---|---|
+| Configure or build; run `xcc`, `xmake` or another XTC Tools command | [`xmos-environment-setup`](./skills/xmos-environment-setup/SKILL.md) for the executing shell; [`xmos-build-system`](./skills/xmos-build-system/SKILL.md) for build changes and reports |
+| Write an XC task, use an XC interface from a mixed C/XC project, or add tile placement | [`xmos-c-programming`](./skills/xmos-c-programming/SKILL.md) for the language boundary; [`xmos-multi-tile-architecture`](./skills/xmos-multi-tile-architecture/SKILL.md) for placement |
+| Add a timer, `timerafter` case, retry deadline or periodic event in C or XC | [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) |
+| Choose board header pins for a peripheral | [`xmos-pin-mapping`](./skills/xmos-pin-mapping/SKILL.md) |
+| Run a `.xe` with `xrun` or `xsim`, or program flash with `xflash` | [`xmos-run-and-simulate`](./skills/xmos-run-and-simulate/SKILL.md) for runs; [`xmos-flashing`](./skills/xmos-flashing/SKILL.md) for flash |
+| Add `debug_printf`, capture target output or diagnose a target exception | [`xmos-printing-logging`](./skills/xmos-printing-logging/SKILL.md) for output; [`xmos-debugging-profiling`](./skills/xmos-debugging-profiling/SKILL.md) for exceptions |
+
 Look for existing XMOS libraries and examples before implementing equivalent
 functionality. Use
 [`xmos-capability-discovery`](./skills/xmos-capability-discovery/SKILL.md) to find
@@ -250,13 +264,15 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-printing-logging`](./skills/xmos-printing-logging/SKILL.md) | Choosing `print.h` vs `lib_logging` vs `stdio.h`, configuring per-unit diagnostics, handling buffering/interleaving or setting up xSCOPE text I/O. |
 | [`xmos-vscode-extension`](./skills/xmos-vscode-extension/SKILL.md) | Using the XMOS XTC Tools VS Code extension (build/run/debug/flash buttons, tasks.json, launch.json, IntelliSense). |
 | [`xmos-xs3-architecture`](./skills/xmos-xs3-architecture/SKILL.md) | Reasoning about XS3 hardware concepts: tiles, hardware threads, channels, ports, timers, locks, events/interrupts, memory model. |
-| [`xmos-c-programming`](./skills/xmos-c-programming/SKILL.md) | Writing multicore XMOS C code with `lib_xcore`: parallel tasks, channels, ports, timers, `select`. |
+| [`xmos-c-programming`](./skills/xmos-c-programming/SKILL.md) | Writing multicore XMOS C with `lib_xcore`; writing XC adapters for XC interfaces; diagnosing C/XC compile or link errors. |
 | [`xmos-multi-tile-architecture`](./skills/xmos-multi-tile-architecture/SKILL.md) | Structuring a multi-tile application: placing entry-points on `tile[N]`, passing chanends between tiles, writing the top-level multi-tile XC file, accessing I/O on another tile, regular vs streaming channels. |
 | [`xmos-clock-domains`](./skills/xmos-clock-domains/SKILL.md) | Understanding XCORE.AI clock domains (System/Secondary PLL, reference/switch/tile clocks), changing frequencies via the XN file or PLL registers, or diagnosing timing measurements after a clock change. |
-| [`xmos-pin-mapping`](./skills/xmos-pin-mapping/SKILL.md) | Understanding selecting I/O pins and XCORE pacakges. |
+| [`xmos-pin-mapping`](./skills/xmos-pin-mapping/SKILL.md) | Choosing board header pins and XCORE ports or packages; checking pin overlap and electrical constraints. |
 | [`xmos-timing-analysis`](./skills/xmos-timing-analysis/SKILL.md) | Checking worst-case execution time with the XMOS Timing Analyser (XTA): checking the toolchain has it, annotating C or XC with endpoints, loop bounds and requirements, checking timing at link time, reading results. |
-| [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) | Understanding timers, port-clocks, real-time concurrency, and combining multiple real-time tasks. |
+| [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) | Scheduling C or XC timer deadlines, handling wraparound, using port clocks and combining real-time tasks. |
 | [`xmos-embedded-c-practices`](./skills/xmos-embedded-c-practices/SKILL.md) | Writing or reviewing embedded C for correctness/safety: assertions, runtime validation, no malloc, stack sizing, no unbounded recursion, VPU copies/fills. |
+| [`xmos-third-party-c-porting`](./skills/xmos-third-party-c-porting/SKILL.md) | Bringing an external C library to XCORE: generated configuration, platform hooks, alignment, assembly, stack analysis and tile memory. |
+| [`xmos-xtcp-integration`](./skills/xmos-xtcp-integration/SKILL.md) | Integrating `lib_xtcp` clients and servers: XC events, socket IDs, TCP/UDP send and receive, and close handling. |
 | [`xmos-numeric-programming`](./skills/xmos-numeric-programming/SKILL.md) | Writing or optimising numerical/DSP code: fixed-point vs floating point, `double` and 64-bit division in real-time loops, selecting `lib_xcore_math` operations. |
 | [`xmos-testing`](./skills/xmos-testing/SKILL.md) | Writing or reviewing tests: `lib_unity` C unit tests, `test_support` simulator (`Pyxsim`) and hardware (`Pyxrun`) runners and testbenches, on-demand test builds, choosing host/simulator/hardware, pass/fail criteria. |
 | [`xmos-project-structure`](./skills/xmos-project-structure/SKILL.md) | Setting up or navigating an XMOS sandbox/repo layout; setting up a Python venv for tooling. |

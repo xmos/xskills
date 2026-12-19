@@ -1,6 +1,6 @@
 ---
 name: xmos-printing-logging
-description: Use when adding or reviewing XMOS text output or diagnostic logging, choosing print.h vs lib_logging/debug_printf vs stdio.h/printf, configuring per-unit debug output, handling buffered or interleaved prints, or setting up xSCOPE text I/O instead of JTAG --io. Covers XTC Tools 15.3.1 printing and host-write transport.
+description: Use when adding XMOS diagnostics or collecting target output, choosing print.h vs lib_logging/debug_printf vs stdio.h/printf, bounding long log strings, configuring debug units, or choosing xSCOPE or JTAG --io for text and host file capture. Covers XTC Tools 15.3.1 printing and host-write transport.
 ---
 
 # Printing and diagnostic logging
@@ -38,7 +38,10 @@ guide for the version the project selects rather than guessing names.
 - Keep required functional output separate from diagnostics that may be compiled out, and do
   not put side effects in logging arguments.
 - `debug_printf()` supports only a subset of `printf` formatting; check the guide before using
-  format specifiers, widths or padding.
+  format specifiers, widths or padding. Bound and null-terminate strings from variable-length
+  sources before passing them to `%s`; do not rely on `%.Ns` as a portable truncation mechanism
+  for `debug_printf()`. For example, `lib_logging` 3.6.0 defaults `DEBUG_PRINTF_BUFSIZE` to 130
+  bytes of scratch space. This is an implementation detail, not a guaranteed safe field length.
 
 See the XTC guide's
 [reduced-overhead print functions](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/working-with-targets/intro.html#reduced-overhead-print-functions)
@@ -123,3 +126,16 @@ For simulated text I/O and missing output, see
 [Output and buffering in simulator tests](../xmos-run-and-simulate/SKILL.md#output-and-buffering-in-simulator-tests).
 For structured or waveform data, see the xSCOPE probes in
 [`xmos-debugging-profiling`](../xmos-debugging-profiling/SKILL.md#xscope-data-probes).
+
+## Capture files or bulk data from a board
+
+Choose the transport before adding `fopen()` or `fwrite()` to target code. XTC Tools 15.3.1's
+[xSCOPE FAQ](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/xscope/index.html#xscope-faq)
+notes that with both xSCOPE I/O and the xSCOPE server active, writes go to the server
+without the file descriptor. Timed I/O can also insert timestamps into the data.
+
+For a small host file, use JTAG `--io` with xSCOPE I/O redirection disabled, allowing
+for slower transfers and tile halts. For bulk captures, use a supported host capture
+path such as [`xscope_fileio`](https://github.com/xmos/xscope_fileio) or structured probes
+with a host receiver. Start with a short transfer, then check the expected byte or record
+count and contents at the intended rate before relying on the capture for a test.

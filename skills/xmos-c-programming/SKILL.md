@@ -1,6 +1,6 @@
 ---
 name: xmos-c-programming
-description: Use when writing or reviewing multicore C code for XMOS/XCORE using lib_xcore -- parallel tasks (PAR_JOBS/DECLARE_JOB), channels, streaming channels, ports, hardware timers, or select/event handling; choosing/diagnosing a -mcmodel=small|large|hybrid linker error; or when deciding whether C or XC is appropriate. Covers XTC Tools 15.3.1 lib_xcore C APIs.
+description: Use when writing or reviewing multicore XCORE C with lib_xcore (PAR_JOBS, streaming channels, ports, timers or select), choosing C versus XC, or writing .xc tasks or adapters for XC library interfaces. Covers shared C/XC headers, xccompat.h, XC keyword and array parameter errors, indirect-call stack analysis, and -mcmodel linker errors in XTC Tools 15.3.1.
 ---
 
 # XMOS C programming (lib_xcore)
@@ -10,9 +10,10 @@ generally uses "thread" for that hardware execution context. A task or job is so
 that executes on a thread, not the hardware resource itself; other execution models
 may schedule multiple software tasks on a thread.
 
-**xcore can be programmed in C or XC.** This skill covers C using `lib_xcore`.
+**XCORE can be programmed in C or XC.** This skill covers C using `lib_xcore` and the
+boundary between C and XC tasks.
 
-All of the APIs below are declared in headers under `xcore/` (installed at
+The `lib_xcore` APIs below are declared in headers under `xcore/` (installed at
 `<XMOS_TOOL_PATH>/target/include/xcore/` — see
 [`xmos-toolchain-paths`](../xmos-toolchain-paths/SKILL.md)), and rely on the XS3 concepts described
 in [`xmos-xs3-architecture`](../xmos-xs3-architecture/SKILL.md) (threads, channels, ports, timers).
@@ -21,9 +22,28 @@ For DSP/numeric code, investigate compatible `lib_xcore_math` operations before
 writing equivalent implementations; see
 [`xmos-numeric-programming`](../xmos-numeric-programming/SKILL.md).
 
-Everything below applies **within a single tile**. For multi-tile applications, including the
+The C resource examples apply **within a single tile**. For multi-tile applications, including the
 required XC `main()` placement layer, see
 [`xmos-multi-tile-architecture`](../xmos-multi-tile-architecture/SKILL.md).
+
+## C and XC interoperability
+
+- Where a dependency exposes an XC `interface`, keep its client, `select` and notification
+  handling in a small `.xc` task. Put portable logic in C behind ordinary functions; a library
+  interface declaration does not become a C API by including its header.
+- Use a shared header and the XTC Tools `xccompat.h` declarations where appropriate (for example,
+  `REFERENCE_PARAM(int, value)` is an XC reference and a C/C++ pointer). Guard C linkage with
+  `#ifdef __cplusplus` if the shared functions are used from C++.
+- `port` and `on` are XC keywords. Avoid them as identifiers in `.xc` and in shared headers
+  when a C identifier causes an XC parse error.
+- Match the interface's array declaration exactly. For an explicitly sized parameter, use a
+  buffer of the declared size and pass its valid data length separately if the API accepts one.
+  For a length-dependent declaration such as `uint8_t buffer[length]`, pass a length that fits
+  the actual buffer. Do not substitute casts for a checked bound across the C/XC boundary.
+
+See [Calling between C/C++ and XC](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/prog-ref/calling-between-c-xc/calling.html)
+and the installed `xccompat.h` for supported argument mappings. For `timerafter`, wraparound
+and XC timer cases, see [`xmos-real-time-programming`](../xmos-real-time-programming/SKILL.md).
 
 ## Parallel tasks: `xcore/parallel.h`
 

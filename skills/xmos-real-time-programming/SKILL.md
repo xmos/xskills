@@ -1,6 +1,6 @@
 ---
 name: xmos-real-time-programming
-description: Use when writing or reviewing real-time code for XMOS/XCORE for general correctness and safety -- timers, port-clocks, avoiding skidding, decoupling xcore-timing and I/O timing, avoiding unintended blocking in time-critical paths, maximising concurrency.
+description: Use when writing or reviewing real-time C or XC code for XMOS/XCORE, including timerafter, select with multiple deadlines, retry timeouts, periodic polling, timer wraparound, port clocks, and avoiding jitter or unintended blocking in concurrent tasks.
 ---
 
 # Real-time programming for XMOS
@@ -25,7 +25,10 @@ wraps every 2^32 ticks — approximately 42.95 seconds at 100 MHz. A thread can 
 *after* a specific time by setting the trigger with
 [`hwtimer_set_trigger_time`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.hwtimer_set_trigger_time)
 and then inputting from the timer. Using a select construct enables the program to implement
-time-outs.
+time-outs. In XC the corresponding guard is `timer_name when timerafter(deadline)`.
+An XC timer resource can appear in only one case in a given `select`. To schedule
+several deadlines with one timer, select on the earliest pending deadline, service
+the due work and compute the next deadline before re-entering `select`.
 
 The "after" comparison only works within half that range: a deadline up to 2^31 ticks in the future
 is waited for, and anything up to 2^31 ticks in the past counts as already passed. To wait longer
