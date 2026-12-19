@@ -87,7 +87,7 @@ references before applying them. Load only guidance relevant to the task, not
 every available skill.
 
 Look for existing XMOS libraries and examples before implementing equivalent
-functionality. Use
+functionality, including peripherals and protocols used inside a new library. Use
 [`xmos-capability-discovery`](./skills/xmos-capability-discovery/SKILL.md) to find
 and verify candidates. Prefer supported implementations for new development;
 only recommend a successor when confirmed.

@@ -207,6 +207,11 @@ independent documents even though both describe the same library.
 
 ## Dependency version pinning
 
+For standard peripherals and protocols in new code, use a suitable XMOS library.
+If none can be verified, report what you checked and any access gaps. When the
+task calls for a custom implementation, record in the README why a library was
+not selected. See [`xmos-capability-discovery`](../xmos-capability-discovery/SKILL.md).
+
 - `module_build_info`: every entry in `DEPENDENT_MODULES` needs a minimum-version constraint:
   ```
   DEPENDENT_MODULES = lib_logging(>=2.0.0) lib_xassert(>=4.0.0)
