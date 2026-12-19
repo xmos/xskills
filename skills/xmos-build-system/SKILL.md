@@ -107,9 +107,8 @@ The pinned release must support XCommon CMake, i.e. contain `<lib>/lib_build_inf
 releases fetch successfully but configuration then fails with `include could not find requested
 file: .../lib_build_info.cmake` (for example `lib_i2c` 6.1.1 and `lib_i2s` 5.0.0).
 
-For a GitHub fork, use a quoted `"owner/lib_name(ref)"` entry in XTC 15.3.1's XCommon
-CMake. `ref` may be a branch, tag or commit; prefer a release tag or an exact
-commit for a reproducible pin. The repository basename identifies the module.
+For fork URLs and branch, tag or commit syntax, see XCommon CMake's
+[Dependency Format](https://www.xmos.com/documentation/XM-015090-PC/html/doc/api_reference/dependency_format.html).
 
 ### Multiple applications: share one `deps.cmake`
 
@@ -202,8 +201,10 @@ that checkout's status so local changes are not overwritten.
 XTC 15.3.1's XCommon CMake fetches a dependency only if its expected directory is
 missing. A clean **build directory** can still reuse an existing sibling checkout.
 When changing a pin or validating a public build, configure and build in a fresh
-sandbox with no dependency checkouts or path overrides. Check the full manifest
-for the actual remotes and commits, including transitive dependencies, and verify
+sandbox without pre-existing dependency checkouts or ad hoc local overrides.
+Retain overrides set by the project's build files for its dependency layout,
+such as the nested modules above. Check the full manifest for the actual remotes
+and commits, including transitive dependencies, and verify
 that they are accessible to the intended builders. Access via an engineer's SSH
 account alone does not establish that a dependency is public.
 
@@ -211,15 +212,6 @@ A worked example using XCommon CMake ships with the tools under
 `<XMOS_TOOL_PATH>/examples/ExampleXCommonCMake` (see its own `README` for exact steps). Copy it to a
 directory you have write permission to before building — you normally can't write under the tools
 install directory itself.
-
-### Budget memory per tile
-
-Use `-report` in the normal application build and record each tile's available and
-used memory, including its stack, code and data. Compare the same target and build
-configuration before and after a change. Budget large static pools and buffers
-against their owning tile's limit; spare memory on another tile does not count
-towards that budget. Link-time fit also does not show whether a pool can satisfy peak
-runtime demand: check its high-water mark or allocation failures under realistic load.
 
 ## Direct `xcc` invocation (small examples only)
 

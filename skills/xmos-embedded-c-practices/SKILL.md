@@ -27,6 +27,15 @@ particular issue with dynamic memory allocation is fragmentation of the
 heap, which is non-deterministic in the context of multiple hardware
 threads allocating from a single pool.
 
+## Budget memory per tile
+
+Use the build's `-report` output to compare each tile's code, data and stack use
+against its available memory. Compare the same target and build configuration before
+and after a change. Charge static pools and buffers to the tile that holds them;
+spare memory on another tile does not count. A pool that fits at link time may still
+run out at peak load: measure its high-water mark or check for allocation failures
+under realistic load.
+
 ## Bounded stacks: avoid unbounded/indirect recursion
 
 Recursion whose depth the compiler cannot bound at compile time defeats static stack-size

@@ -34,7 +34,7 @@ description: Use when bringing a third-party C library or SDK to XCORE, cross-co
   audit group membership for the callbacks enabled by the selected configuration. See
   [function pointer groups](../xmos-c-programming/SKILL.md#function-pointer-groups).
   If a manual stack bound is necessary, document what it covers and verify it for that build.
-- Compare the [per-tile resource reports](../xmos-build-system/SKILL.md#budget-memory-per-tile)
+- Compare the [per-tile resource reports](../xmos-embedded-c-practices/SKILL.md#budget-memory-per-tile)
   before and after integration. Verify upstream self-tests or known-answer tests natively
   where possible, then repeat representative calls on XCORE to exercise the target ABI,
   memory layout and platform hooks.

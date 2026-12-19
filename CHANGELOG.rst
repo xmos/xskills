@@ -7,8 +7,13 @@ UNRELEASED
   * ADDED:     A timing analysis skill for the XMOS Timing Analyser (XTA):
     checking whether the toolchain includes it, annotating C and XC code,
     checking timing at link time and reading the results.
-  * ADDED:     Task-based skill routing and XC integration guidance, plus
-    skills for porting third-party C and integrating ``lib_xtcp``.
+  * ADDED:     An XMOS diagram skill covering task and tile shapes, colour,
+    and editable SVG figures.
+  * CHANGED:   Capability discovery applies to the building blocks of new
+    code, including libraries: reuse suitable XMOS libraries for standard
+    peripherals and protocols.
+  * ADDED:     Task-based skill routing, XC integration guidance, and a skill
+    for porting third-party C.
   * ADDED:     Guidance on verifying dependency checkout provenance, budgeting
     memory per tile, capturing target data, bounding diagnostic strings, and
     separating host tests from board-dependent checks.

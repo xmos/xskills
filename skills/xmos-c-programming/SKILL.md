@@ -31,9 +31,6 @@ required XC `main()` placement layer, see
 - Where a dependency exposes an XC `interface`, keep its client, `select` and notification
   handling in a small `.xc` task. Put portable logic in C behind ordinary functions; a library
   interface declaration does not become a C API by including its header.
-- Use a shared header and the XTC Tools `xccompat.h` declarations where appropriate (for example,
-  `REFERENCE_PARAM(int, value)` is an XC reference and a C/C++ pointer). Guard C linkage with
-  `#ifdef __cplusplus` if the shared functions are used from C++.
 - `port` and `on` are XC keywords. Avoid them as identifiers in `.xc` and in shared headers
   when a C identifier causes an XC parse error.
 - Match the interface's array declaration exactly. For an explicitly sized parameter, use a
@@ -41,7 +38,8 @@ required XC `main()` placement layer, see
   For a length-dependent declaration such as `uint8_t buffer[length]`, pass a length that fits
   the actual buffer. Do not substitute casts for a checked bound across the C/XC boundary.
 
-See [Calling between C/C++ and XC](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/prog-ref/calling-between-c-xc/calling.html)
+Use a shared declaration and refer to
+[Calling between C/C++ and XC](https://www.xmos.com/documentation/XM-014363-PC/html/prog-guide/prog-ref/calling-between-c-xc/calling.html)
 and the installed `xccompat.h` for supported argument mappings. For `timerafter`, wraparound
 and XC timer cases, see [`xmos-real-time-programming`](../xmos-real-time-programming/SKILL.md).
 

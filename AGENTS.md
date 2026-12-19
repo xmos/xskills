@@ -101,7 +101,7 @@ debugging. A skill loaded for an earlier step does not cover the whole workflow.
 | Add `debug_printf`, capture target output or diagnose a target exception | [`xmos-printing-logging`](./skills/xmos-printing-logging/SKILL.md) for output; [`xmos-debugging-profiling`](./skills/xmos-debugging-profiling/SKILL.md) for exceptions |
 
 Look for existing XMOS libraries and examples before implementing equivalent
-functionality. Use
+functionality, including peripherals and protocols used inside a new library. Use
 [`xmos-capability-discovery`](./skills/xmos-capability-discovery/SKILL.md) to find
 and verify candidates. Prefer supported implementations for new development;
 only recommend a successor when confirmed.
@@ -260,6 +260,7 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-run-and-simulate`](./skills/xmos-run-and-simulate/SKILL.md) | Running a `.xe` on hardware with `xrun`, or in the simulator with `xsim`; understanding simulation speed and tracing. |
 | [`xmos-flashing`](./skills/xmos-flashing/SKILL.md) | Writing a `.xe` to non-volatile flash with `xflash` so it boots standalone; factory/upgrade images; choosing `xrun` (RAM, temporary) vs `xflash` (flash, persistent). |
 | [`xmos-debugging-profiling`](./skills/xmos-debugging-profiling/SKILL.md) | Debugging with `xgdb`, profiling with `xgprof`/`xsim --gprof`, measuring execution time or adding structured xSCOPE probes. |
+| [`xmos-diagrams`](./skills/xmos-diagrams/SKILL.md) | Drawing XMOS tile, task, channel, and host-to-board diagrams as editable SVGs. |
 | [`xmos-performance-optimisation`](./skills/xmos-performance-optimisation/SKILL.md) | Measuring latency and throughput, identifying compute or I/O bottlenecks, and checking improvements under load. |
 | [`xmos-printing-logging`](./skills/xmos-printing-logging/SKILL.md) | Choosing `print.h` vs `lib_logging` vs `stdio.h`, configuring per-unit diagnostics, handling buffering/interleaving or setting up xSCOPE text I/O. |
 | [`xmos-vscode-extension`](./skills/xmos-vscode-extension/SKILL.md) | Using the XMOS XTC Tools VS Code extension (build/run/debug/flash buttons, tasks.json, launch.json, IntelliSense). |
@@ -272,7 +273,6 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-real-time-programming`](./skills/xmos-real-time-programming/SKILL.md) | Scheduling C or XC timer deadlines, handling wraparound, using port clocks and combining real-time tasks. |
 | [`xmos-embedded-c-practices`](./skills/xmos-embedded-c-practices/SKILL.md) | Writing or reviewing embedded C for correctness/safety: assertions, runtime validation, no malloc, stack sizing, no unbounded recursion, VPU copies/fills. |
 | [`xmos-third-party-c-porting`](./skills/xmos-third-party-c-porting/SKILL.md) | Bringing an external C library to XCORE: generated configuration, platform hooks, alignment, assembly, stack analysis and tile memory. |
-| [`xmos-xtcp-integration`](./skills/xmos-xtcp-integration/SKILL.md) | Integrating `lib_xtcp` clients and servers: XC events, socket IDs, TCP/UDP send and receive, and close handling. |
 | [`xmos-numeric-programming`](./skills/xmos-numeric-programming/SKILL.md) | Writing or optimising numerical/DSP code: fixed-point vs floating point, `double` and 64-bit division in real-time loops, selecting `lib_xcore_math` operations. |
 | [`xmos-testing`](./skills/xmos-testing/SKILL.md) | Writing or reviewing tests: `lib_unity` C unit tests, `test_support` simulator (`Pyxsim`) and hardware (`Pyxrun`) runners and testbenches, on-demand test builds, choosing host/simulator/hardware, pass/fail criteria. |
 | [`xmos-project-structure`](./skills/xmos-project-structure/SKILL.md) | Setting up or navigating an XMOS sandbox/repo layout; setting up a Python venv for tooling. |
