@@ -7,6 +7,13 @@ UNRELEASED
   * ADDED:     A timing analysis skill for the XMOS Timing Analyser (XTA):
     checking whether the toolchain includes it, annotating C and XC code,
     checking timing at link time and reading the results.
+  * ADDED:     Task-based skill routing and XC integration guidance, plus
+    skills for porting third-party C and integrating ``lib_xtcp``.
+  * ADDED:     Guidance on verifying dependency checkout provenance, budgeting
+    memory per tile, capturing target data, bounding diagnostic strings, and
+    separating host tests from board-dependent checks.
+  * FIXED:     Stack-sizing guidance explains where to put ``fptrgroup``
+    annotations and how to check callback membership.
 
 1.0.4
 -----

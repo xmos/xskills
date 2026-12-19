@@ -28,7 +28,7 @@ Skills
 
 * `xmos-branding <skills/xmos-branding/SKILL.md>`_: Use XMOS product spelling (XCORE.AI, XCORE-200), board names and public documentation links in chat answers and technical documentation.
 * `xmos-build-system <skills/xmos-build-system/SKILL.md>`_: Build and configure XCommon CMake projects.
-* `xmos-c-programming <skills/xmos-c-programming/SKILL.md>`_: Write multicore XCORE C using ``lib_xcore``.
+* `xmos-c-programming <skills/xmos-c-programming/SKILL.md>`_: Write multicore XCORE C using ``lib_xcore`` and integrate XC interfaces with C or C++ code.
 * `xmos-capability-discovery <skills/xmos-capability-discovery/SKILL.md>`_: Find and verify existing XMOS software using accessible official sources.
 * `xmos-clock-domains <skills/xmos-clock-domains/SKILL.md>`_: Configure and reason about XCORE.AI clocks.
 * `xmos-debugging-profiling <skills/xmos-debugging-profiling/SKILL.md>`_: Debug and profile with xgdb, xgprof and structured xSCOPE probes.
@@ -47,11 +47,13 @@ Skills
 * `xmos-run-and-simulate <skills/xmos-run-and-simulate/SKILL.md>`_: Run applications using ``xrun`` or ``xsim``.
 * `xmos-skill-authoring <skills/xmos-skill-authoring/SKILL.md>`_: Create and maintain skills in this repository.
 * `xmos-testing <skills/xmos-testing/SKILL.md>`_: Write C unit, simulator and hardware tests with ``lib_unity`` and ``test_support``.
+* `xmos-third-party-c-porting <skills/xmos-third-party-c-porting/SKILL.md>`_: Bring external C libraries to XCORE, from generated configuration to alignment and stack analysis.
 * `xmos-timing-analysis <skills/xmos-timing-analysis/SKILL.md>`_: Check worst-case execution time with the XMOS Timing Analyser (XTA), if the toolchain includes it.
 * `xmos-toolchain-paths <skills/xmos-toolchain-paths/SKILL.md>`_: Locate toolchain headers, libraries, and targets.
 * `xmos-usb-audio-porting <skills/xmos-usb-audio-porting/SKILL.md>`_: Port USB Audio to custom boards using the reference applications and guides.
 * `xmos-vscode-extension <skills/xmos-vscode-extension/SKILL.md>`_: Configure XMOS development in VS Code.
 * `xmos-xs3-architecture <skills/xmos-xs3-architecture/SKILL.md>`_: Understand XS3 hardware and execution resources.
+* `xmos-xtcp-integration <skills/xmos-xtcp-integration/SKILL.md>`_: Integrate event-driven TCP and UDP clients and servers with ``lib_xtcp``.
 
 Setup
 =====

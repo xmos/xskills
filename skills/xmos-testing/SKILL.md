@@ -133,6 +133,18 @@ Simulator wall-clock time is not target time, and unmodelled peripherals are not
 simulation; see [`xmos-run-and-simulate`](../xmos-run-and-simulate/SKILL.md). Keep simulator tests
 small, since simulation is much slower than hardware.
 
+For a native test, compile the same portable C sources used by the application with a
+host compiler. Stub at the hardware boundary (for example, a display's pixel-write
+function), keeping stub headers on the host test's include path only. Exercise layout
+or protocol logic with fixed inputs and assert the result; a renderer can also save a
+frame for inspection. Use a target test for the XC interface and a board test for the
+physical peripheral.
+
+For internal Jenkins jobs using `withXTAG`, check that the project's pinned `xtagctl`
+is available on the job's `PATH` before reservation. Pass the reserved adapter ID
+to the hardware test rather than selecting the first attached board. This setup
+requires access to XMOS internal tooling; keep it out of public test requirements.
+
 ## Make results observable and bounded
 
 - Define explicit pass/fail criteria: assertions, an expected-output comparison or checked state. A

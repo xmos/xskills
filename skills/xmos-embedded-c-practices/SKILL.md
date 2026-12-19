@@ -40,11 +40,9 @@ asserted bounds; see [`xmos-c-programming`](../xmos-c-programming/SKILL.md).
 
 ## Function pointers
 
-Indirect calls through function pointers also defeat static stack-size calculation unless
-annotated. If used, mark both the pointer type and every possible target function with
-`__attribute__((fptrgroup("name")))` — see
-[`xmos-c-programming`](../xmos-c-programming/SKILL.md) for detail. Prefer avoiding indirect calls
-where a direct call is possible.
+Prefer a direct call where possible. For an indirect call, annotate the pointer declaration and
+all possible target functions. See [function pointer groups](../xmos-c-programming/SKILL.md#function-pointer-groups)
+for the required annotations and how to verify group membership before relying on a calculated stack.
 
 ## Prefer event-driven waiting over polling
 
