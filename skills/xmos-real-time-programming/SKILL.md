@@ -86,6 +86,9 @@ thread implementing a buffer with two channels to producer and consumer, or
 an event-loop that accepts data from different sources. Each of these have
 different jitter and bandwidth properties. 
 
+For overlapping production and cross-tile transfer of blocks, see
+[Double-buffered handoff](../xmos-multi-tile-architecture/SKILL.md#double-buffered-handoff).
+
 ## Combining tasks into a single event-loop
 
 Multiple slow tasks can be ran into a single `while(1)` event loop that
@@ -111,4 +114,3 @@ latency. In general, each case has a contract with a maximum required issue
 rate and a maximally acceptable latency that should be met. Convert issue
 slots to elapsed time using the thread's issue rate (see
 [`xmos-xs3-architecture`](../xmos-xs3-architecture/SKILL.md)).
-
