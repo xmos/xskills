@@ -244,13 +244,12 @@ expect old or new data randomly.
   arithmetic or fixed-point DSP kernels in C.
 - **CRC**: `CRC` (`crc32`), `CRC8`, `CRCN` and `CRC32_INC` shift data into the high
   end of a 32-bit register, least significant bit first. Account for the 32-bit
-  delay even for shorter polynomials. For a reflected CRC with unmodified input,
-  use the reflected polynomial and a seed that gives the protocol's initial value
-  after one zero word. Process exactly the message bits, then feed one zero word
-  and apply the final XOR. Check against a reference, including empty messages
-  and messages shorter than the CRC. See
+  delay even for shorter polynomials: don't copy a software CRC's initial value
+  straight into the register. Use
   [AN02007](https://www.xmos.com/documentation/XM-015153-AN/html/doc/rst/an02007.html)
-  for the instruction model and how to combine the final step and XOR.
+  to choose the seed and finalisation steps. Distinguish generating a CRC from
+  checking a received packet's residue. Verify both against a reference,
+  including empty messages and messages shorter than the CRC.
 - **Floating point**: `FADD`/`FSUB`/`FMUL`/`FMACC` (IEEE 754, `roundTiesToEven`), plus
   `FSPEC`/`FENAN`/`FMANT`/`FSEXP`/`FMAKE` for dissecting/reassembling a float and `FGT`/`FLT`/`FEQ`/
   `FUN` for exception-free comparisons. `FMANT`/`FSEXP` trap (`ET_ARITHMETIC`) on NaN/infinity input,
