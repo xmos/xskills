@@ -1,6 +1,6 @@
 ---
 name: xmos-xs3-architecture
-description: Use when reasoning about XS3 hardware concepts such as tiles, hardware threads/logical cores, the switch/interconnect, channels, ports, hardware timers, locks, the event/interrupt/exception model, the XS3 memory model, the vector unit, or floating point; or when deciding how many parallel tasks a tile can run, what exception a fault corresponds to, or how resources are allocated. Covers the XS3 architecture (XCORE.AI and other XS3-based devices).
+description: Use when reasoning about XS3 hardware concepts such as tiles, hardware threads/logical cores, the switch/interconnect, channels, ports, hardware timers, locks, the event/interrupt/exception model, the XS3 memory model, CRC instructions, the vector unit, or floating point; or when deciding how many parallel tasks a tile can run, what exception a fault corresponds to, or how resources are allocated. Covers the XS3 architecture (XCORE.AI and other XS3-based devices).
 ---
 
 # XS3 architecture
@@ -242,8 +242,14 @@ expect old or new data randomly.
   multiply-accumulate (`MACCU`/`MACCS`, `LMUL`, `LDIVU`), saturation (`LSATS`), and bit
   extract/insert across a register pair (`LEXTRACT`/`LINSERT`) — useful for implementing wider
   arithmetic or fixed-point DSP kernels in C.
-- **CRC**: hardware cyclic redundancy check instructions (`CRC`, `CRC8`, `CRCN`, `CRC32_INC`) for
-  efficient checksums over byte/word streams.
+- **CRC**: `CRC` (`crc32`), `CRC8`, `CRCN` and `CRC32_INC` shift data into the high
+  end of a 32-bit register, least significant bit first. Account for the 32-bit
+  delay even for shorter polynomials: don't copy a software CRC's initial value
+  straight into the register. Use
+  [AN02007](https://www.xmos.com/documentation/XM-015153-AN/html/doc/rst/an02007.html)
+  to choose the seed and finalisation steps. Distinguish generating a CRC from
+  checking a received packet's residue. Verify both against a reference,
+  including empty messages and messages shorter than the CRC.
 - **Floating point**: `FADD`/`FSUB`/`FMUL`/`FMACC` (IEEE 754, `roundTiesToEven`), plus
   `FSPEC`/`FENAN`/`FMANT`/`FSEXP`/`FMAKE` for dissecting/reassembling a float and `FGT`/`FLT`/`FEQ`/
   `FUN` for exception-free comparisons. `FMANT`/`FSEXP` trap (`ET_ARITHMETIC`) on NaN/infinity input,

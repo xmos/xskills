@@ -143,6 +143,13 @@ incorrectly describes the timestamp as the start of buffered capture.
 <!-- Maintainer follow-up (lib_xcore issue 82; XTC documentation issue 68): once the
 corrected API reference is public, remove the discrepancy note and point to that reference. -->
 
+At the end of buffered input,
+[`port_endin()`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_endin)
+counts **all unread bits** in the transfer and shift registers. Read and store each
+complete transfer before handling any partial one. For example, 32 bits pending
+on a 32-bit transfer need one `port_in()` even though the remainder is zero.
+For a partial transfer, use only the most significant bits of the returned value.
+
 After a buffered `port_out()`, `port_get_trigger_time()` can still report the previous
 transfer. Use [`port_sync()`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/lib-xcore-api/lib-xcore-api.html#c.port_sync)
 before reading the new timestamp. It marks the start of the transfer, even though the sync

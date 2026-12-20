@@ -1,6 +1,6 @@
 ---
 name: xmos-real-time-programming
-description: Use when writing or reviewing real-time code for XMOS/XCORE for general correctness and safety -- timers, port-clocks, avoiding skidding, decoupling xcore-timing and I/O timing, avoiding unintended blocking in time-critical paths, maximising concurrency.
+description: Use when writing or reviewing real-time code for XMOS/XCORE for general correctness and safety -- timers, port-clocks, end-of-packet handling on buffered ports, avoiding skidding, decoupling xcore-timing and I/O timing, avoiding unintended blocking in time-critical paths, maximising concurrency.
 ---
 
 # Real-time programming for XMOS
@@ -68,6 +68,12 @@ documentation for the detailed contracts. Software can be artificially slowed do
 lowering the clock speed of the processor) in order to save power or
 increase functionality.
 
+When an end-of-packet event can coincide with a buffered input becoming ready,
+make sure the receiver stores the last complete transfer exactly once. Test
+packets ending just before, on and just after a transfer boundary. Check the
+received bytes as well as the length. See
+[`port_endin()` in xmos-c-programming](../xmos-c-programming/SKILL.md#ports-xcoreporth).
+
 ## Thread interaction
 
 When a pipeline or more complex network of threads interact with real-time
@@ -111,4 +117,3 @@ latency. In general, each case has a contract with a maximum required issue
 rate and a maximally acceptable latency that should be met. Convert issue
 slots to elapsed time using the thread's issue rate (see
 [`xmos-xs3-architecture`](../xmos-xs3-architecture/SKILL.md)).
-

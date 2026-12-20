@@ -52,7 +52,7 @@ Skills
 * `xmos-toolchain-paths <skills/xmos-toolchain-paths/SKILL.md>`_: Locate toolchain headers, libraries, and targets.
 * `xmos-usb-audio-porting <skills/xmos-usb-audio-porting/SKILL.md>`_: Port USB Audio to custom boards using the reference applications and guides.
 * `xmos-vscode-extension <skills/xmos-vscode-extension/SKILL.md>`_: Configure XMOS development in VS Code.
-* `xmos-xs3-architecture <skills/xmos-xs3-architecture/SKILL.md>`_: Understand XS3 hardware and execution resources.
+* `xmos-xs3-architecture <skills/xmos-xs3-architecture/SKILL.md>`_: Understand XS3 hardware, execution resources and CRC instructions.
 
 Setup
 =====
