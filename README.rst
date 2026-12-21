@@ -36,7 +36,7 @@ Skills
 * `xmos-embedded-c-practices <skills/xmos-embedded-c-practices/SKILL.md>`_: Choose assertions and runtime checks, and apply safe, efficient embedded C practices.
 * `xmos-real-time-programming <skills/xmos-real-time-programming/SKILL.md>`_: Wall-time, IO-time, program time and how to keep them separate.
 * `xmos-environment-setup <skills/xmos-environment-setup/SKILL.md>`_: Activate and troubleshoot XTC Tools environments.
-* `xmos-flashing <skills/xmos-flashing/SKILL.md>`_: Program persistent images with ``xflash``.
+* `xmos-flashing <skills/xmos-flashing/SKILL.md>`_: Program persistent images with ``xflash`` and store application data in the flash data partition.
 * `xmos-internal-repo-checks <skills/xmos-internal-repo-checks/SKILL.md>`_: Diagnose and fix repository checks using XMOS internal scripts.
 * `xmos-library-repo-style <skills/xmos-library-repo-style/SKILL.md>`_: Follow XMOS library repository conventions.
 * `xmos-multi-tile-architecture <skills/xmos-multi-tile-architecture/SKILL.md>`_: Structure applications across multiple tiles.
