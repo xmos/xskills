@@ -55,61 +55,61 @@ xflash --factory a.xe --upgrade 1 a_v2.xe --upgrade 2 a_v3.xe
 
 ## Boot and data partitions
 
-The flash is split into a **boot partition** (flash loader, factory image, upgrade images) followed
-by a **data partition** for the application's own persistent data. A flash with a data partition
-boots in the same way as one without. The
+An application can boot from flash and store persistent data on the same device.
+The **data partition** follows the **boot partition** (loader, factory image and
+upgrade images). See the layout in the
 [flash tutorial](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/design-with-flash/flash.html)
-shows the layout in its flash format diagram.
+before choosing a boundary.
 
-- **The default has no data partition.** Unless
-  [`--boot-partition-size`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-boot-partition-size)
-  is given, the boot partition is the whole device. `fl_getDataPartitionSize()` then returns 0
-  (observed on an XK-EVK-XU316 holding only a factory image).
-- **Create one when flashing:**
+<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/74):
+The 15.3.1 tutorial lacks a worked storage example. Once published, link directly
+to the example and drop the command below. -->
+
+- If `fl_getDataPartitionSize()` returns zero, check how the factory image was
+  programmed. The default boot partition fills the device. Reserve space with
+  [`--boot-partition-size`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-boot-partition-size).
+  Choose a sector-aligned byte count that fits all planned boot images. Use
+  decimal or hexadecimal without a `k` suffix; don't rely on automatic rounding.
 
   ```sh
-  xflash --factory a.xe --boot-partition-size 0x100000                   # the rest of the flash is data
-  xflash --factory a.xe --boot-partition-size 0x100000 --data data.bin   # and fill it from a file
+  xflash --factory a.xe --boot-partition-size 0x100000   # example: 1 MiB for boot
   ```
 
-  The size is in bytes, decimal or hexadecimal, and is rounded up to a sector boundary. It must
-  hold the loader, the factory image and every upgrade image the product will store. In the
-  generated image, the contents of the `--data` file start at the boot partition size.
-- **[`--data`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-data)
-  without a factory image is different.** It is an alias for `--write-all` and treats the whole
-  flash as raw storage, with no partitions.
-- **Back up first** with `--read-all` (see [Raw flash read/write/erase](#raw-flash-readwriteerase))
-  if the board's current flash contents matter: programming a new factory image replaces the old
-  one.
+- To initialise the partition, add
+  [`--data data.bin`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-data)
+  to the factory command. **`--data` alone can overwrite the loader**: it does
+  not discover the existing partition boundary.
+- To retain data, [back up first](#raw-flash-readwriteerase), keep the same
+  sector-aligned boundary and omit `--data`. Changing the boundary does not
+  move existing data.
+
+<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/75):
+The 15.3.1 XFLASH manual omits the raw write offset and reprogramming details
+and overstates automatic rounding. Once the published manual covers these,
+replace the option details above with a link and keep the overwrite warning. -->
 
 ### Using the data partition from the application
 
-Use libquadflash for Quad SPI devices (`#include <quadflash.h>`, link with `-lquadflash`) or
-libflash for SPI devices (`#include <flash.h>`, link with `-lflash`). Connect with `fl_connect()`
-using the flash ports named in the XN file, then use the documented
-[data partition functions](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/libquadflash-api/libquadflash-api.html#data-partition-functions):
-`fl_readData`, `fl_writeData`, `fl_readDataPage`, `fl_writeDataPage`, `fl_eraseDataSector` and the
-size queries. The [libflash reference](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/libflash-api/libflash-api.html)
-has the equivalents.
+Use the data partition functions in
+[libquadflash](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/libquadflash-api/libquadflash-api.html#data-partition-functions)
+(`quadflash.h`, `-lquadflash`) for Quad SPI or
+[libflash](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/libraries/libflash-api/libflash-api.html#data-partition-functions)
+(`flash.h`, `-lflash`) for SPI. Avoid raw device writes via `quadflashlib.h`
+or `flashlib.h`: they can overwrite boot images.
 
-- **Offsets, pages and sectors are numbered from the start of the data partition,** not from the
-  start of the flash.
-- **Check `fl_getDataPartitionSize()` before writing** and report a clear error when it is 0.
-- **Check the return values.** The comments in `quadflash.h` give them (0 on success for the read,
-  write and erase calls); the reference does not.
-- **Writes and erases are not fail-safe.** A power failure during one leaves that page or sector
-  undefined. For data that must survive, use a scheme that tolerates this, such as two alternating
-  sectors.
-- **The flash ports belong to one tile.** Code on another tile needs a task on the flash's tile
-  and a channel to it (see [`xmos-multi-tile-architecture`](../xmos-multi-tile-architecture/SKILL.md)).
-- **Avoid `quadflashlib.h`.** Its raw calls (`fl_eraseSector`, `fl_writePage`,
-  `fl_setBootPartitionSize`) are not in the XTC Tools documentation, and they address the whole
-  device, including the boot images.
+- Connect on the tile owning the flash ports named in the XN file. From another
+  tile, [send requests over a channel](../xmos-multi-tile-architecture/SKILL.md).
+- Check the whole requested range against `fl_getDataPartitionSize()` and check
+  return values. Offsets, pages and sectors are relative to the data partition.
+- `fl_writeDataPage()` requires a previously erased sector. For partial updates,
+  use `fl_writeData()` with scratch space sized by `fl_getWriteScratchSize()`.
+  It erases and rewrites affected sectors. If power loss matters, keep a valid
+  copy in a separate sector until the replacement has been verified.
 
-The XTC Tools 15.3.1 documentation does not say whether `fl_writeDataPage` erases before it writes,
-whether a page can be written twice without an erase, or whether programming a new image with
-`xflash` preserves the contents of the data partition. Test these on the target before relying on
-them.
+<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/73):
+The 15.3.1 API references omit the page erase prerequisite and do not explain
+the zero-size result. Once the published references cover both, keep the API
+choice and link to the details instead. -->
 
 ## Selecting the target device
 
