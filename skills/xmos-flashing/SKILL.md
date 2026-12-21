@@ -88,6 +88,10 @@ The 15.3.1 XFLASH manual omits the raw write offset and reprogramming details
 and overstates automatic rounding. Once the published manual covers these,
 replace the option details above with a link and keep the overwrite warning. -->
 
+<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/xflash/issues/79):
+XFLASH 15.3.1 silently ignores a trailing k on the boot partition size.
+Check the parser in the project's XTC Tools release before dropping the suffix warning. -->
+
 ### Using the data partition from the application
 
 Use the data partition functions in
@@ -110,6 +114,11 @@ or `flashlib.h`: they can overwrite boot images.
 The 15.3.1 API references omit the page erase prerequisite and do not explain
 the zero-size result. Once the published references cover both, keep the API
 choice and link to the details instead. -->
+
+<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/tools_xcore_libs/issues/40):
+In 15.3.1, libquadflash's fl_getWriteScratchSize() returns UINT_MAX instead of
+zero for an invalid starting sector. Keep the range check and verify the fix
+in the project's XTC Tools release before relying on zero to signal failure. -->
 
 ## Selecting the target device
 
