@@ -61,12 +61,14 @@ upgrade images). See the layout in the
 [flash tutorial](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tutorials/design-with-flash/flash.html)
 before choosing a boundary.
 
-<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/74):
+<!-- Maintainer follow-up (XTC documentation PR 74):
 The 15.3.1 tutorial lacks a worked storage example. Once published, link directly
 to the example and drop the command below. -->
 
 - If `fl_getDataPartitionSize()` returns zero, check how the factory image was
-  programmed. The default boot partition fills the device. Reserve space with
+  programmed. The default boot partition fills the device, and a boundary that
+  is not a sector address is ignored when the application connects. Reserve
+  space with
   [`--boot-partition-size`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-boot-partition-size).
   Choose a sector-aligned byte count that fits all planned boot images. Use
   decimal or hexadecimal without a `k` suffix; don't rely on automatic rounding.
@@ -83,12 +85,12 @@ to the example and drop the command below. -->
   the same sector-aligned `--boot-partition-size` and no `--data` leaves the
   data partition intact. Changing the boundary does not move existing data.
 
-<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/75):
+<!-- Maintainer follow-up (XTC documentation PR 75):
 The 15.3.1 XFLASH manual omits the raw write offset and reprogramming details
 and overstates automatic rounding. Once the published manual covers these,
 replace the option details above with a link and keep the overwrite warning. -->
 
-<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/xflash/issues/79):
+<!-- Maintainer follow-up (xflash issue 79):
 XFLASH 15.3.1 silently ignores a trailing k on the boot partition size.
 Check the parser in the project's XTC Tools release before dropping the suffix warning. -->
 
@@ -103,25 +105,30 @@ or `flashlib.h`: they can overwrite boot images.
 
 - Connect on the tile owning the flash ports named in the XN file. From another
   tile, [send requests over a channel](../xmos-multi-tile-architecture/SKILL.md).
-- Check the whole requested range against `fl_getDataPartitionSize()` and check
-  return values. Offsets, pages and sectors are relative to the data partition.
+- Check the whole requested range against `fl_getDataPartitionSize()` yourself,
+  as well as the return values. A zero return does not prove the range was
+  valid: in 15.3.1, libquadflash's `fl_readData()` and `fl_writeData()` report
+  success for a range that runs past the end of flash. Offsets, pages and
+  sectors are relative to the data partition.
 - `fl_writeDataPage()` programs a page **without erasing**. Erase the sector
-  before programming its pages. Some devices allow a second write that only
-  clears more bits; check the flash datasheet before relying on this.
+  with `fl_eraseDataSector()` before programming its pages. Some devices allow
+  a second write that only clears more bits; check the flash datasheet before
+  relying on this.
 - To update bytes while preserving the rest of a sector, use `fl_writeData()`
-  with scratch space sized by `fl_getWriteScratchSize()`. It erases and rewrites
+  with a static scratch buffer. Reject a `fl_getWriteScratchSize()` result that
+  is zero or larger than the buffer. `fl_writeData()` erases and rewrites
   affected sectors. If power loss matters, keep a valid copy in a separate
   sector until the replacement has been verified.
 
-<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/73):
+<!-- Maintainer follow-up (XTC documentation PR 73):
 The 15.3.1 API references omit the page erase prerequisite and do not explain
 the zero-size result. Once the published references cover both, keep the API
 choice and link to the details instead. -->
 
-<!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/tools_xcore_libs/issues/40):
+<!-- Maintainer follow-up (tools_xcore_libs issue 40):
 In 15.3.1, libquadflash's fl_getWriteScratchSize() returns UINT_MAX instead of
-zero for an invalid starting sector. Keep the range check and verify the fix
-in the project's XTC Tools release before relying on zero to signal failure. -->
+zero for an invalid starting sector. Keep the buffer-size check and verify the
+fix in the project's XTC Tools release before relying on zero alone. -->
 
 ## Selecting the target device
 
