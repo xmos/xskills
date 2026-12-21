@@ -244,7 +244,7 @@ points here. Changes to them affect all those repos, so:
 | [`xmos-toolchain-paths`](./skills/xmos-toolchain-paths/SKILL.md) | Locating XMOS headers, libraries or the CMake build system on disk; resolving `#include` errors for `xcore/*.h`, `xs1.h`, `platform.h`. |
 | [`xmos-build-system`](./skills/xmos-build-system/SKILL.md) | Building an XMOS application from the command line, with XCommon CMake or with `xcc` directly. |
 | [`xmos-run-and-simulate`](./skills/xmos-run-and-simulate/SKILL.md) | Running a `.xe` on hardware with `xrun`, or in the simulator with `xsim`; understanding simulation speed and tracing. |
-| [`xmos-flashing`](./skills/xmos-flashing/SKILL.md) | Writing a `.xe` to non-volatile flash with `xflash` so it boots standalone; factory/upgrade images; choosing `xrun` (RAM, temporary) vs `xflash` (flash, persistent). |
+| [`xmos-flashing`](./skills/xmos-flashing/SKILL.md) | Writing a `.xe` to non-volatile flash with `xflash` so it boots standalone; factory/upgrade images; boot and data partitions, and storing application data in flash with libquadflash/libflash; choosing `xrun` (RAM, temporary) vs `xflash` (flash, persistent). |
 | [`xmos-debugging-profiling`](./skills/xmos-debugging-profiling/SKILL.md) | Debugging with `xgdb`, profiling with `xgprof`/`xsim --gprof`, measuring execution time or adding structured xSCOPE probes. |
 | [`xmos-diagrams`](./skills/xmos-diagrams/SKILL.md) | Drawing XMOS tile, task, channel, and host-to-board diagrams as editable SVGs. |
 | [`xmos-performance-optimisation`](./skills/xmos-performance-optimisation/SKILL.md) | Measuring latency and throughput, identifying compute or I/O bottlenecks, and checking improvements under load. |
