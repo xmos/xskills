@@ -79,9 +79,9 @@ to the example and drop the command below. -->
   [`--data data.bin`](https://www.xmos.com/documentation/XM-014363-PC/html/tools-guide/tools-ref/cmd-line-tools/xflash-manual/xflash-manual.html#cmdoption-xflash-data)
   to the factory command. **`--data` alone can overwrite the loader**: it does
   not discover the existing partition boundary.
-- To retain data, [back up first](#raw-flash-readwriteerase), keep the same
-  sector-aligned boundary and omit `--data`. Changing the boundary does not
-  move existing data.
+- [Back up first](#raw-flash-readwriteerase). Replacing the factory image with
+  the same sector-aligned `--boot-partition-size` and no `--data` leaves the
+  data partition intact. Changing the boundary does not move existing data.
 
 <!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/75):
 The 15.3.1 XFLASH manual omits the raw write offset and reprogramming details
@@ -105,10 +105,13 @@ or `flashlib.h`: they can overwrite boot images.
   tile, [send requests over a channel](../xmos-multi-tile-architecture/SKILL.md).
 - Check the whole requested range against `fl_getDataPartitionSize()` and check
   return values. Offsets, pages and sectors are relative to the data partition.
-- `fl_writeDataPage()` requires a previously erased sector. For partial updates,
-  use `fl_writeData()` with scratch space sized by `fl_getWriteScratchSize()`.
-  It erases and rewrites affected sectors. If power loss matters, keep a valid
-  copy in a separate sector until the replacement has been verified.
+- `fl_writeDataPage()` programs a page **without erasing**. Erase the sector
+  before programming its pages. Some devices allow a second write that only
+  clears more bits; check the flash datasheet before relying on this.
+- To update bytes while preserving the rest of a sector, use `fl_writeData()`
+  with scratch space sized by `fl_getWriteScratchSize()`. It erases and rewrites
+  affected sectors. If power loss matters, keep a valid copy in a separate
+  sector until the replacement has been verified.
 
 <!-- Maintainer follow-up (XMOS internal: https://github0.xmos.com/xmos-int/docs_tools/pull/73):
 The 15.3.1 API references omit the page erase prerequisite and do not explain
